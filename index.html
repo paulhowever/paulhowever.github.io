@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Павел Тищенко — ML / LLM</title>
+<meta name="description" content="Павел Тищенко, Санкт-Петербург. ML-инженер: NLP и LLM, рекомендательные системы, RAG и агенты. Опыт, проекты, хакатоны, контакты.">
+<meta name="theme-color" content="#0A1F52">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Павел Тищенко — ML / LLM">
+<meta property="og:description" content="Павел Тищенко, Санкт-Петербург. ML-инженер: NLP и LLM, рекомендательные системы, RAG и агенты. Опыт, проекты, хакатоны, контакты.">
+<meta property="og:url" content="https://paulhowever.github.io/">
+<meta property="og:image" content="https://paulhowever.github.io/assets/og.png">
+<link rel="canonical" href="https://paulhowever.github.io/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A1F52'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23F4D35E' stroke-width='3'/%3E%3Cpath d='M32 4v56M4 32h56' stroke='%23fff' stroke-opacity='.35' stroke-width='1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B2A6B;
+  --bg-deep:#0A1F52;
+  --panel:#0A2460;
+  --line:#DCEBFF;
+  --line-1:rgba(220,235,255,.82);
+  --line-2:rgba(220,235,255,.52);
+  --line-3:rgba(220,235,255,.28);
+  --line-4:rgba(220,235,255,.13);
+  --text:#E6F0FF;
+  --muted:#A6BEEA;
+  --accent:#FFD23F;
+  --sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --cond:"IBM Plex Sans Condensed","DIN Alternate","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace;
+  --bar-h:56px;
+  --edge:14px;
+  --gap:22px;
+  --side:26px;
+  --cut:10px;
+  --pd:220px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  color:var(--text);
+  font:400 17px/1.55 var(--sans);
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(rgba(220,235,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(220,235,255,.04) 1px,transparent 1px),
+    linear-gradient(rgba(220,235,255,.065) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(220,235,255,.065) 1px,transparent 1px),
+    radial-gradient(120% 90% at 28% 0%,#11398F 0%,#0B2A6B 46%,#0A1F52 100%);
+  background-size:8px 8px,8px 8px,40px 40px,40px 40px,100% 100%;
+  background-attachment:scroll,scroll,scroll,scroll,fixed;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[hidden]{display:none !important}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--accent);color:var(--bg-deep);padding:10px 14px;font:600 14px var(--cond);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.skip:focus{top:8px}
+
+/* ---------- labels ---------- */
+.lab{font:600 11.5px/1.2 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:30;background:var(--bg-deep);border-bottom:1px solid var(--line-3)}
+.bar-in{display:flex;align-items:center;gap:30px;height:var(--bar-h);padding:0 22px}
+.brand{display:inline-flex;align-items:center;gap:12px;min-height:40px;text-decoration:none}
+.brand-mark{width:34px;height:34px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--cond);letter-spacing:.04em;position:relative}
+.brand-mark::after{content:"";position:absolute;left:100%;top:50%;width:8px;height:1.5px;background:var(--line);margin-top:-.75px}
+.brand-name{font:600 13.5px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;padding-left:4px}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:4px}
+.nav a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;text-decoration:none;font:500 13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid transparent;white-space:nowrap}
+.nav a i{font:400 10.5px/1 var(--mono);letter-spacing:.04em;color:var(--muted);font-style:normal}
+.nav a:hover{border-bottom-color:var(--line-2)}
+.lang{display:flex;border:1px solid var(--line-2)}
+.lang button{width:42px;height:40px;border:0;background:transparent;cursor:pointer;font:600 12.5px/1 var(--cond);letter-spacing:.14em;color:var(--text)}
+.lang button+button{border-left:1px solid var(--line-2)}
+.lang button[aria-pressed="true"]{background:var(--line);color:var(--bg-deep)}
+.lang button:hover:not([aria-pressed="true"]){background:var(--line-4)}
+.lang button:focus-visible{outline-offset:-4px}
+.lang button[aria-pressed="true"]:focus-visible{outline-color:var(--bg-deep)}
+
+/* ---------- sheets ---------- */
+main{padding-top:var(--gap);padding-bottom:56px}
+.sheet{position:relative;margin:0 var(--edge) var(--gap);border:1.5px solid var(--line-1);scroll-margin-top:calc(var(--bar-h) + 10px)}
+.sheet::before{ /* corner ticks outside the frame */
+  content:"";position:absolute;inset:-8px;pointer-events:none;
+  --t:linear-gradient(var(--line-2),var(--line-2));
+  background:
+    var(--t) left top/12px 1px no-repeat,var(--t) left top/1px 12px no-repeat,
+    var(--t) right top/12px 1px no-repeat,var(--t) right top/1px 12px no-repeat,
+    var(--t) left bottom/12px 1px no-repeat,var(--t) left bottom/1px 12px no-repeat,
+    var(--t) right bottom/12px 1px no-repeat,var(--t) right bottom/1px 12px no-repeat;
+}
+.side{position:absolute;left:0;top:0;bottom:0;width:var(--side);border-right:1px solid var(--line-3);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.side span{writing-mode:vertical-rl;transform:rotate(180deg);font:400 9.5px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);opacity:.85;white-space:nowrap}
+.sheet-in{padding:44px 44px 52px calc(var(--side) + 44px)}
+
+.sec-head{display:flex;align-items:flex-end;gap:20px;margin-bottom:36px}
+.sec-no{flex:none;width:66px;height:66px;border:1px solid var(--line-2);display:flex;flex-direction:column;justify-content:space-between;padding:8px 9px 7px}
+.sec-no small{font:600 10px/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sec-no b{font:400 27px/1 var(--mono);letter-spacing:-.02em}
+.sec-head h2{font:300 56px/.98 var(--sans);letter-spacing:-.02em;padding-bottom:1px}
+.sec-rule{flex:1;height:1px;background:var(--line-3);margin-bottom:11px;position:relative;min-width:24px}
+.sec-rule::before{content:"";position:absolute;left:0;top:-5px;width:1px;height:11px;background:var(--line-2)}
+.sec-rule::after{content:"";position:absolute;right:0;top:-3.5px;border-style:solid;border-width:4px 0 4px 11px;border-color:transparent transparent transparent var(--line-2)}
+.sec-note{flex:none;font:600 11.5px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--text);margin-bottom:6px;white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{min-height:calc(100vh - var(--bar-h) - var(--gap) * 2);min-height:calc(100svh - var(--bar-h) - var(--gap) * 2);display:flex}
+.zones{position:absolute;top:0;left:var(--side);right:0;height:16px;border-bottom:1px solid var(--line-3);display:flex}
+.zones span{flex:1;text-align:center;font:400 9.5px/15px var(--mono);color:var(--muted);opacity:.85}
+.zones span+span{border-left:1px solid var(--line-3)}
+.hero .side{flex-direction:column;align-items:stretch;justify-content:flex-start;padding-top:16px}
+.hero .side span{writing-mode:horizontal-tb;transform:none;flex:1;display:grid;place-items:center;letter-spacing:0;border-top:1px solid var(--line-3)}
+.hero-grid{flex:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:56px;padding:40px 40px 128px calc(var(--side) + 40px)}
+.hero-left,.hero-right{display:flex;flex-direction:column;min-width:0}
+.hero-label{margin-bottom:auto}
+.name-wrap{position:relative;display:inline-block;align-self:flex-start;margin:52px 0 0}
+.name{font:300 clamp(60px,7.6vw,118px)/.92 var(--sans);letter-spacing:-.022em;color:#F4F8FF}
+html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
+.name span{display:block;white-space:nowrap}
+.dim{position:absolute;pointer-events:none;color:var(--text)}
+.dim b{position:absolute;font:400 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;font-weight:400}
+.dim i{position:absolute;background:var(--line-2)}
+.dim-top{left:0;right:0;top:-30px;height:0;border-top:1px solid var(--line-2)}
+.dim-top::before,.dim-top::after{content:"";position:absolute;top:-4px;border-style:solid}
+.dim-top::before{left:0;border-width:3.5px 11px 3.5px 0;border-color:transparent var(--line-1) transparent transparent}
+.dim-top::after{right:0;border-width:3.5px 0 3.5px 11px;border-color:transparent transparent transparent var(--line-1)}
+.dim-top i{top:-11px;width:1px;height:36px}
+.dim-top i:first-of-type{left:0}
+.dim-top i:last-of-type{right:0}
+.dim-top b{left:50%;bottom:7px;transform:translateX(-50%)}
+.dim-right{top:.07em;bottom:.1em;right:-36px;width:0;border-left:1px solid var(--line-2);font-size:clamp(60px,7.6vw,118px)}
+.dim-right::before,.dim-right::after{content:"";position:absolute;left:-4px;border-style:solid}
+.dim-right::before{top:0;border-width:0 3.5px 11px 3.5px;border-color:transparent transparent var(--line-1) transparent}
+.dim-right::after{bottom:0;border-width:11px 3.5px 0 3.5px;border-color:var(--line-1) transparent transparent transparent}
+.dim-right i{left:-24px;width:34px;height:1px}
+.dim-right i:first-of-type{top:0}
+.dim-right i:last-of-type{bottom:0}
+.dim-right b{left:-10px;top:50%;transform:translate(-50%,-50%) rotate(-90deg)}
+.meta{margin-top:24px;display:flex;flex-wrap:wrap;gap:6px 0;font:400 13px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.meta li+li::before{content:"/";margin:0 12px;color:var(--line-2)}
+
+.work{margin-top:24px;max-width:560px;border:1px solid var(--line-2);background:rgba(10,31,82,.55)}
+.work-label{display:flex;align-items:center;gap:10px;padding:9px 14px 8px;border-bottom:1px solid var(--line-3);font:600 11.5px/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.work-label::after{content:"";flex:1;height:1px;background:var(--line-3)}
+.work li+li{border-top:1px solid var(--line-4)}
+.work a{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:baseline;gap:6px;padding:11px 14px 12px;text-decoration:none;font:400 18px/1.35 var(--sans);color:#fff}
+.work a:hover{background:rgba(220,235,255,.06)}
+.work a:focus-visible{outline-offset:-3px}
+.w-pos{font:400 13px/1 var(--mono);color:var(--muted)}
+
+.cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 22px;text-decoration:none;font:600 14px/1 var(--cond);letter-spacing:.15em;text-transform:uppercase;color:var(--text);white-space:nowrap}
+.btn::before,.btn::after{content:"";position:absolute;z-index:-1}
+.btn::before{inset:0;background:var(--line-2);clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+.btn::after{inset:1px;background:var(--bg);clip-path:polygon(0 0,calc(100% - var(--cut) + .4px) 0,100% calc(var(--cut) - .4px),100% 100%,0 100%)}
+.btn:hover::before{background:var(--line)}
+.btn:hover::after{background:#103486}
+.btn .arr{font:400 15px/1 var(--mono);letter-spacing:0}
+.btn-primary{color:var(--bg-deep)}
+.btn-primary::before{background:var(--accent)}
+.btn-primary::after{display:none}
+.btn-primary:hover::before{background:#FFE07A}
+.now{margin-top:32px;margin-bottom:auto;max-width:560px;border:1px solid var(--line-3);padding:0 18px 14px;position:relative}
+.now-label{display:inline-flex;align-items:center;gap:9px;transform:translateY(-50%);background:var(--bg);padding:0 10px;margin-left:-10px;font:600 11.5px/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.now-label::before{content:"";width:7px;height:7px;background:var(--accent)}
+.now-text{font-size:17px;line-height:1.45;margin-top:-1px;color:#fff}
+
+/* hero drawing: view A */
+.view{flex:1;display:flex;flex-direction:column;min-height:0}
+.view-cap,.pfig-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:12px}
+.view-hint{font:400 10.5px/1.2 var(--mono);letter-spacing:.06em;color:var(--muted);text-align:right}
+.hint-touch{display:none}
+@media (hover:none){.hint-hover{display:none}.hint-touch{display:inline}}
+.view-frame{position:relative;flex:1 1 420px;min-height:420px;border:1px solid var(--line-2);background-color:var(--panel);
+  background-image:linear-gradient(rgba(220,235,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(220,235,255,.05) 1px,transparent 1px);background-size:16px 16px;overflow:hidden}
+.view-frame canvas,.pfig-area canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y}
+.portrait{position:absolute;left:50%;top:clamp(150px,42%,260px);width:var(--pd);height:var(--pd);margin:calc(var(--pd) / -2) 0 0 calc(var(--pd) / -2);border-radius:50%;background:var(--panel);box-shadow:0 0 0 1.5px var(--line);overflow:hidden;pointer-events:none}
+.portrait{isolation:isolate}
+.portrait::after{content:"";position:absolute;inset:0;border-radius:50%;background:#9DBDFF;mix-blend-mode:multiply;pointer-events:none}
+.portrait-photo{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.25) brightness(1.05);mix-blend-mode:screen}
+
+.tblock{position:absolute;right:0;bottom:0;width:408px;display:grid;grid-template-columns:62px 116px 1fr 50px 58px;grid-auto-rows:32px;gap:1px;background:var(--line-2);border-top:1.5px solid var(--line-1);border-left:1.5px solid var(--line-1)}
+.tblock>div{background:var(--bg);display:flex;align-items:center;padding:0 8px;min-width:0;font:500 12.5px/1.1 var(--cond);letter-spacing:.03em;white-space:nowrap}
+.tblock .k{font:400 9.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tblock .t-title{grid-area:1 / 3 / 4 / 4;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:0 12px;white-space:normal}
+.tblock .t-title b{font:600 15px/1.1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.tblock .t-title span{font:400 9.5px/1 var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.tblock .t-num{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
+.tblock .t-num b{font:400 19px/1 var(--mono)}
+.tblock .t-scale{grid-area:3 / 4 / 4 / 6;gap:8px}
+.tblock>div:nth-child(1){grid-area:1 / 1}.tblock>div:nth-child(2){grid-area:1 / 2}
+.tblock>div:nth-child(6){grid-area:2 / 1}.tblock>div:nth-child(7){grid-area:2 / 2}
+.tblock>div:nth-child(8){grid-area:3 / 1}.tblock>div:nth-child(9){grid-area:3 / 2}
+.tblock>div:nth-child(4){grid-area:1 / 4 / 3 / 5}.tblock>div:nth-child(5){grid-area:1 / 5 / 3 / 6}
+.tblock>div:nth-child(2),.tblock>div:nth-child(7){overflow:hidden;text-overflow:ellipsis}
+
+.scroll{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 14px;text-decoration:none;font:600 11.5px/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--text)}
+.scroll::after{content:"";width:1px;height:26px;background:var(--line);align-self:flex-end;margin-bottom:-12px}
+.scroll .arr{font:400 14px/1 var(--mono)}
+.scroll:hover{color:#fff}
+
+/* ---------- experience: specification table ---------- */
+.spec{--c1:64px;--c5:60px;border:1px solid var(--line-2);
+  background-image:linear-gradient(var(--line-3),var(--line-3));background-size:1px 100%;background-repeat:no-repeat;background-position:var(--c1) 0}
+.spec-head,.spec-row>summary,.spec-body{display:grid;grid-template-columns:var(--c1) minmax(0,1fr) minmax(0,1fr) var(--c5)}
+.spec-head span{padding:10px 18px;font:600 10.5px/1.2 var(--cond);letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+.spec-head span:nth-child(1){text-align:center;padding-left:4px;padding-right:4px}
+.spec-head span:nth-child(n+3){border-left:1px solid var(--line-3)}
+.spec-row{border-top:1px solid var(--line-2);scroll-margin-top:calc(var(--bar-h) + 20px)}
+.spec-row>summary{list-style:none;cursor:pointer;align-items:stretch;min-height:96px}
+.spec-row>summary::-webkit-details-marker{display:none}
+.spec-row>summary:hover{background-color:rgba(220,235,255,.05)}
+.spec-row>summary:focus-visible{outline-offset:-3px}
+.spec-row>summary>span{display:flex;align-items:center;padding:20px 18px;min-width:0}
+.s-pos{justify-content:center;font:400 17px/1 var(--mono)}
+.s-name{flex-direction:column;align-items:flex-start !important;justify-content:center;gap:10px}
+.s-org{font:400 29px/1.12 var(--sans);letter-spacing:-.012em;color:#fff}
+.s-role{font:400 12.5px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.s-note{font-size:16.5px;line-height:1.45;border-left:1px solid var(--line-3);color:var(--text)}
+.s-tog{justify-content:center;border-left:1px solid var(--line-3);padding:0 !important}
+.s-tog i{position:relative;width:16px;height:16px;display:block}
+.s-tog i::before,.s-tog i::after{content:"";position:absolute;background:var(--line);left:0;top:7.25px;width:16px;height:1.5px}
+.s-tog i::after{transform:rotate(90deg)}
+.spec-row[open] .s-tog i::after{transform:rotate(0)}
+.spec-body-in{grid-column:2 / span 2;padding:0 18px 28px}
+.points{border-top:1px solid var(--line-3)}
+.points li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:13px 0;border-bottom:1px solid var(--line-4);font-size:16.5px;line-height:1.5;max-width:76ch}
+.pt-no{font:400 13px/1.9 var(--mono);color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{position:relative;isolation:isolate;display:inline-flex;align-items:center;height:30px;padding:0 13px 0 11px;font:500 13.5px/1 var(--cond);letter-spacing:.05em;color:var(--text);--cut:7px}
+.chip::before,.chip::after{content:"";position:absolute;z-index:-1}
+.chip::before{inset:0;background:var(--line-2);clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+.chip::after{inset:1px;background:var(--bg);clip-path:polygon(0 0,calc(100% - var(--cut) + .4px) 0,100% calc(var(--cut) - .4px),100% 100%,0 100%)}
+
+/* ---------- projects ---------- */
+.proj{border:1px solid var(--line-2)}
+.ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line-2)}
+.ptab{display:flex;align-items:baseline;gap:14px;min-height:68px;padding:0 22px;background:transparent;border:0;cursor:pointer;text-align:left;color:var(--text)}
+.ptab+.ptab{border-left:1px solid var(--line-3)}
+.ptab i{font:400 12px/1 var(--mono);font-style:normal;color:var(--muted)}
+.ptab b{font:300 28px/1 var(--sans);letter-spacing:-.01em}
+.ptab{align-items:center}
+.ptab:hover:not([aria-pressed="true"]){background:var(--line-4)}
+.ptab[aria-pressed="true"]{background:var(--line);color:var(--bg-deep)}
+.ptab[aria-pressed="true"] i{color:var(--bg-deep)}
+.ptab:focus-visible{outline-offset:-4px}
+.ptab[aria-pressed="true"]:focus-visible{outline-color:var(--bg-deep)}
+.pbody{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+.pfig{display:flex;flex-direction:column;border-right:1px solid var(--line-3);padding:16px 18px 18px;background-color:var(--panel);
+  background-image:linear-gradient(rgba(220,235,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(220,235,255,.05) 1px,transparent 1px);background-size:16px 16px}
+.pfig-area{position:relative;flex:1;min-height:360px}
+.ppanel{padding:30px 38px 34px}
+.ppanel h3{font:300 46px/1.04 var(--sans);letter-spacing:-.02em;color:#fff;margin:10px 0 14px}
+.p-lead{font:400 21px/1.4 var(--sans);color:#fff;max-width:36em}
+.p-body{margin-top:14px;font-size:16.5px;line-height:1.6;max-width:66ch}
+.p-link{margin-top:22px}
+.proj-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;border:1px solid var(--line-2);border-top:0;padding:14px 18px}
+.proj-closing{font:600 13px/1.3 var(--cond);letter-spacing:.18em;text-transform:uppercase}
+
+/* ---------- hackathons ---------- */
+.hack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.hcard{display:grid;grid-template-columns:104px minmax(0,1fr);border:1px solid var(--line-2)}
+.hcard:last-child:nth-child(odd){grid-column:1 / -1}
+.badge{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:16px 14px;border-right:1px solid var(--line-2);background:var(--panel)}
+.badge b{font:400 44px/1 var(--mono);letter-spacing:-.03em;color:#fff}
+.badge small{font:600 11.5px/1.1 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--text)}
+.hcard-body{padding:20px 24px 22px}
+.hcard h3{font:400 25px/1.15 var(--sans);letter-spacing:-.01em;color:#fff}
+.h-meta{margin:10px 0 10px;font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;align-items:center}
+.h-meta::after{content:"";flex:1;height:1px;background:var(--line-3)}
+.hcard-body>p:last-child{font-size:16.5px;line-height:1.5;margin-top:10px}
+.hcard-body>.h-meta+p{margin-top:0}
+
+/* ---------- education & stack ---------- */
+.deps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border:1px solid var(--line-2)}
+.edu,.stackcol{padding:28px 34px 32px;min-width:0}
+.edu{border-right:1px solid var(--line-2)}
+.col-label{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.col-label::after{content:"";flex:1;height:1px;background:var(--line-3)}
+.edu-item+.edu-item{margin-top:26px;padding-top:24px;border-top:1px dashed var(--line-3)}
+.edu-top{display:flex;justify-content:space-between;gap:12px;font:400 12.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.edu-period{color:var(--text);white-space:nowrap}
+.edu-item h4{font:400 30px/1.12 var(--sans);letter-spacing:-.012em;color:#fff;margin-top:10px}
+.edu-prog{margin-top:8px;font-size:17px;color:#fff}
+.edu-notes{margin-top:10px}
+.edu-notes li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.5;color:var(--text)}
+.edu-notes li+li{margin-top:4px}
+.edu-notes li::before{content:"";position:absolute;left:0;top:.75em;width:10px;height:1px;background:var(--line-2)}
+.stack-h{font:300 38px/1.08 var(--sans);letter-spacing:-.02em;color:#fff}
+.stack-p{margin:16px 0 24px;max-width:58ch;font-size:17px;line-height:1.6}
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.stack .chip{height:40px;padding:0 18px 0 14px;font-size:16px;letter-spacing:.04em;--cut:9px}
+
+/* ---------- contact ---------- */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);border:1px solid var(--line-2)}
+.contact-lead{padding:34px 38px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.contact-lead p.big{font:300 44px/1.1 var(--sans);letter-spacing:-.018em;color:#fff;max-width:19em}
+.contact-lead .meta{margin-top:0}
+.contact-rows{border-left:1px solid var(--line-2);display:flex;flex-direction:column}
+.c-row{flex:1;display:grid;grid-template-columns:112px minmax(0,1fr) 44px;align-items:center;min-height:72px;padding:0 6px 0 24px;text-decoration:none}
+.c-row+.c-row{border-top:1px solid var(--line-2)}
+.c-row .k{font:600 11px/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.c-row .v{font:400 20px/1.2 var(--sans);overflow-wrap:anywhere}
+.c-row .arr{font:400 18px/1 var(--mono);text-align:center}
+.c-row:hover{background:rgba(220,235,255,.07)}
+.c-row:focus-visible{outline-offset:-3px}
+.c-row.is-primary{background:var(--accent);color:var(--bg-deep)}
+.c-row.is-primary .k{color:var(--bg-deep)}
+.c-row.is-primary .v{font-weight:500}
+.c-row.is-primary:hover{background:#FFE07A}
+.c-row.is-primary:focus-visible{outline-color:var(--bg-deep)}
+.endblock{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;border-top:1px solid var(--line-2);margin-left:var(--side)}
+.endblock div{padding:10px 14px;display:flex;gap:10px;align-items:baseline;font:500 13px/1.2 var(--cond);letter-spacing:.04em;min-width:0}
+.endblock div+div{border-left:1px solid var(--line-3)}
+.endblock .k{font:400 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- pause ---------- */
+.pause{position:fixed;z-index:40;left:calc(var(--edge) + var(--side) + 14px);bottom:34px;height:40px;min-width:40px;display:inline-flex;align-items:center;gap:10px;padding:0 14px 0 12px;background:var(--bg-deep);border:1px solid var(--line-2);cursor:pointer;font:600 11.5px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
+.pause:hover{border-color:var(--line)}
+.pause-ic{position:relative;width:12px;height:12px;flex:none}
+.pause-ic::before,.pause-ic::after{content:"";position:absolute;top:0;bottom:0;width:4px;background:var(--line)}
+.pause-ic::before{left:0}.pause-ic::after{right:0}
+.pause[data-state="paused"] .pause-ic::before{left:1px;top:0;bottom:auto;width:0;height:0;background:none;border-style:solid;border-width:6px 0 6px 11px;border-color:transparent transparent transparent var(--accent)}
+.pause[data-state="paused"] .pause-ic::after{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1280px){
+  .nav a{padding:0 8px;letter-spacing:.1em}
+  .bar-in{gap:20px}
+}
+@media (max-width:1180px){
+  .bar{position:static}
+  .bar-in{display:grid;height:auto;padding:0;gap:0;grid-template-columns:1fr auto;grid-template-areas:"brand lang" "nav nav"}
+  .brand{grid-area:brand;padding:6px 16px;min-height:52px}
+  .lang{grid-area:lang;margin:6px 16px 6px 0;align-self:center}
+  .nav{grid-area:nav;margin:0;border-top:1px solid var(--line-4)}
+  .nav ul{flex-wrap:wrap;justify-content:space-between;padding:0 8px;gap:0}
+  .nav a{padding:0 8px}
+  .sheet{scroll-margin-top:10px}
+  .spec-row{scroll-margin-top:10px}
+  .hero{min-height:0}
+  .hero-grid{display:flex;flex-direction:column;gap:0;padding-right:36px;padding-bottom:130px}
+  .hero-left,.hero-right{display:contents}
+  .hero-label{order:1;margin:0}
+  .name-wrap{order:2}
+  .meta{order:3}
+  .work{order:4}
+  .cta{order:5}
+  .now{order:6;margin-top:36px;margin-bottom:0}
+  .view{order:7;margin-top:36px;flex:none}
+  .view-frame{flex:none;height:440px;min-height:0}
+  .portrait{top:50%}
+  .scroll{left:auto;right:10px;transform:none;bottom:auto;top:18px;height:40px}
+  .scroll::after{display:none}
+  .pause{left:auto;right:16px;bottom:16px}
+  .pbody{grid-template-columns:1fr}
+  .pfig{border-right:0;border-bottom:1px solid var(--line-3)}
+  .pfig-area{min-height:300px}
+  .deps{grid-template-columns:1fr}
+  .edu{border-right:0;border-bottom:1px solid var(--line-2)}
+}
+@media (max-width:760px){
+  :root{--edge:10px;--gap:18px;--side:0px;--pd:190px}
+  body{font-size:16px}
+  .nav ul{justify-content:flex-start;padding:2px 6px}
+  .nav a i{display:none}
+  .nav a{font-size:12px;letter-spacing:.1em;padding:0 8px;min-height:44px}
+  .sheet::before{inset:-6px}
+  .side{display:none}
+  .zones{left:0;height:14px}
+  .zones span{line-height:13px}
+  .zones span:nth-child(n+5){display:none}
+  .sheet-in{padding:26px 16px 30px}
+  .sec-head{flex-wrap:wrap;gap:14px;margin-bottom:26px}
+  .sec-no{width:56px;height:56px;padding:7px 8px 6px}
+  .sec-no b{font-size:22px}
+  .sec-head h2{font-size:38px;overflow-wrap:anywhere;min-width:0;flex:1 1 0}
+  .sec-rule{order:3;flex:1 0 100%;margin:0}
+  .sec-note{order:4;margin:-4px 0 0;white-space:normal}
+  .hero-grid{padding:32px 16px 22px}
+  .name-wrap{margin-top:52px}
+  .name{font-size:16vw}
+  html[lang="en"] .name{font-size:13.5vw}
+  .dim-right{font-size:16vw;right:-26px}
+  .dim-right i{left:-20px;width:28px}
+  .dim b{font-size:10px;letter-spacing:.08em}
+  .meta{margin-top:22px;font-size:12px;flex-direction:column;gap:6px}
+  .meta li+li::before{display:none}
+  .work a{font-size:16.5px;padding:10px 12px 11px;grid-template-columns:24px minmax(0,1fr)}
+  .cta{gap:10px}
+  .cta .btn-primary{flex:1 0 100%}
+  .cta .btn{flex:1}
+  .now{padding:0 14px 12px}
+  .now-text{font-size:16px}
+  .view{margin-top:32px}
+  .view-cap,.pfig-cap{flex-direction:column;gap:6px;align-items:flex-start}
+  .view-hint{text-align:left}
+  .view-frame{height:340px}
+  .hero{flex-direction:column}
+  .tblock{position:static;width:auto;margin-top:8px;border-left:0;grid-template-columns:50px minmax(0,1fr) minmax(0,1fr) 44px 50px}
+  .tblock>div{padding:0 6px;font-size:12px}
+  .tblock .t-title{padding:0 8px}
+  .tblock .t-title b{font-size:12.5px;letter-spacing:.1em}
+  .tblock .t-num b{font-size:17px}
+  .scroll{top:16px;right:4px}
+
+  .spec{--c1:40px}
+  .spec-head{display:none}
+  .spec-row:first-of-type{border-top:0}
+  .spec-row>summary,.spec-body{grid-template-columns:var(--c1) minmax(0,1fr) 48px}
+  .spec-row>summary{padding:14px 0 16px;min-height:0}
+  .spec-row>summary>span{padding:2px 12px}
+  .s-pos{grid-column:1;grid-row:1 / span 2;align-items:flex-start !important;padding-top:8px !important;font-size:15px}
+  .s-name{grid-column:2;grid-row:1;gap:8px;padding-bottom:8px !important}
+  .s-org{font-size:23px}
+  .s-role{font-size:11.5px}
+  .s-note{grid-column:2;grid-row:2;border-left:0;font-size:15.5px}
+  .s-tog{grid-column:3;grid-row:1 / span 2;border-left:0;min-height:44px}
+  .spec-body-in{grid-column:2 / span 2;padding:0 14px 20px 12px}
+  .points li{grid-template-columns:38px minmax(0,1fr);font-size:15.5px}
+
+  .ptabs{grid-template-columns:1fr}
+  .ptab+.ptab{border-left:0;border-top:1px solid var(--line-3)}
+  .ptab{min-height:52px;padding:0 16px}
+  .ptab b{font-size:24px}
+  .pfig{padding:14px 14px 14px}
+  .pfig-area{min-height:240px}
+  .ppanel{padding:22px 16px 24px}
+  .ppanel h3{font-size:36px}
+  .p-lead{font-size:18px}
+  .p-body{font-size:15.5px}
+  .proj-foot{padding:14px 16px}
+
+  .hack{grid-template-columns:1fr;gap:14px}
+  .hcard{grid-template-columns:78px minmax(0,1fr)}
+  .badge{padding:14px 10px}
+  .badge b{font-size:32px}
+  .badge small{font-size:10.5px;letter-spacing:.12em}
+  .hcard-body{padding:16px 16px 18px}
+  .hcard h3{font-size:21px}
+  .hcard-body>p:last-child{font-size:15.5px}
+
+  .edu,.stackcol{padding:22px 16px 24px}
+  .edu-item h4{font-size:25px}
+  .edu-top{flex-wrap:wrap}
+  .stack-h{font-size:30px}
+  .stack-p{font-size:16px}
+  .stack{gap:8px}
+  .stack .chip{height:38px;padding:0 14px 0 12px;font-size:15px}
+
+  .contact{grid-template-columns:1fr}
+  .contact-lead{padding:22px 16px 24px;gap:20px}
+  .contact-lead p.big{font-size:32px}
+  .contact-lead .meta{flex-direction:column;gap:6px}
+  .contact-lead .meta li+li::before{display:none}
+  .contact-rows{border-left:0;border-top:1px solid var(--line-2)}
+  .c-row{grid-template-columns:1fr 40px;grid-template-rows:auto auto;padding:12px 4px 13px 16px;min-height:68px;row-gap:6px}
+  .c-row .k{grid-column:1;grid-row:1}
+  .c-row .v{grid-column:1;grid-row:2;font-size:17px}
+  .c-row .arr{grid-column:2;grid-row:1 / span 2}
+  .endblock{grid-template-columns:1fr 1fr}
+  .endblock div{padding:9px 10px;flex-direction:column;gap:5px}
+  .endblock div:nth-child(3){border-left:0}
+  .endblock div:nth-child(n+3){border-top:1px solid var(--line-3)}
+
+  .pause{right:12px;bottom:12px;width:44px;height:44px;padding:0;justify-content:center}
+  .pause .pause-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">К содержанию</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top" data-i18n-attr="aria-label:brand_aria" aria-label="Павел Тищенко — в начало">
+      <span class="brand-mark" data-i18n="brand_mark" aria-hidden="true">ПТ</span>
+      <span class="brand-name" data-i18n="brand_name">Павел Тищенко</span>
+    </a>
+    <nav class="nav" data-i18n-attr="aria-label:nav_aria" aria-label="Разделы">
+      <ul>
+        <li><a href="#experience"><i>01</i><span data-i18n="nav_exp">Опыт</span></a></li>
+        <li><a href="#projects"><i>02</i><span data-i18n="nav_proj">Проекты</span></a></li>
+        <li><a href="#hackathons"><i>03</i><span data-i18n="nav_hack">Хакатоны</span></a></li>
+        <li><a href="#deps"><i>04</i><span data-i18n="nav_deps">Образование и стек</span></a></li>
+        <li><a href="#contact"><span data-i18n="nav_contact">Контакты</span></a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" data-i18n-attr="aria-label:lang_aria" aria-label="Язык">
+      <button type="button" data-lang="ru" aria-pressed="true" lang="ru" aria-label="Русский">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ SHEET 00 · GENERAL VIEW ============ -->
+  <section class="sheet hero" id="top" aria-labelledby="name">
+    <div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+    <div class="side" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+
+    <div class="hero-grid">
+      <div class="hero-left">
+        <p class="lab hero-label" data-i18n="hero_label">Лист 00 · Общий вид</p>
+
+        <div class="name-wrap">
+          <span class="dim dim-top" aria-hidden="true"><i></i><i></i><b data-i18n="dim_top">Университет ИТМО · 2024 — 2028</b></span>
+          <span class="dim dim-right" aria-hidden="true"><i></i><i></i><b>1:1</b></span>
+          <h1 class="name" id="name"><span data-i18n="name1">Павел</span> <span data-i18n="name2">Тищенко</span></h1>
+        </div>
+
+        <ul class="meta"><li data-i18n="line1">САНКТ-ПЕТЕРБУРГ</li><li data-i18n="line2">ML-ИНЖЕНЕР · NLP / LLM</li></ul>
+
+        <section class="work" aria-labelledby="work-label">
+          <h2 class="work-label" id="work-label" data-i18n="work_label">ОПЫТ</h2>
+          <ul><li><a href="#exp-1" data-open="exp-1"><span class="w-pos" aria-hidden="true">1</span><span data-i18n="work1">NLP / LLM · классификация текстов, дообучение Qwen</span></a></li><li><a href="#exp-2" data-open="exp-2"><span class="w-pos" aria-hidden="true">2</span><span data-i18n="work2">Яндекс Практикум · рекомендательные системы</span></a></li></ul>
+        </section>
+
+        <div class="cta">
+          <a class="btn btn-primary" href="https://t.me/paulhowever"><span>Telegram</span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn" href="https://github.com/paulhowever">GitHub</a>
+          <a class="btn" href="mailto:tischenkopavelval@gmail.com">E-mail</a>
+        </div>
+
+        <aside class="now" aria-labelledby="now-label">
+          <span class="now-label" id="now-label" data-i18n="now_label">СЕЙЧАС / ДЕК 2026</span>
+          <p class="now-text" data-i18n="now_text">ИТМО, 3 курс · RAG и LLM-агенты</p>
+        </aside>
+      </div>
+
+      <div class="hero-right">
+        <figure class="view">
+          <figcaption class="view-cap">
+            <span class="lab" data-i18n="view_cap">Вид А · 1:1</span>
+            <span class="view-hint hint-hover" data-i18n="view_hint">наведите — координаты</span>
+          </figcaption>
+          <div class="view-frame" id="view-frame">
+            <canvas id="view-canvas" aria-hidden="true"></canvas>
+            <div class="portrait" id="portrait">
+              <img class="portrait-photo" src="assets/photo/pavel-original.jpg" alt="Павел Тищенко" data-i18n-attr="alt:brand_name" width="960" height="1280">
+            </div>
+          </div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="tblock" role="group" data-i18n-attr="aria-label:tb_aria" aria-label="Основная надпись">
+      <div class="k" data-i18n="tb_dev_k">Разраб.</div><div data-i18n="tb_dev_v">Тищенко П.</div>
+      <div class="t-title"><b data-i18n="tb_title">Общий вид</b><span data-i18n="tb_code">ПТ.2026.00</span></div>
+      <div class="t-num"><span class="k" data-i18n="tb_sheet">Лист</span><b>00</b></div>
+      <div class="t-num"><span class="k" data-i18n="tb_sheets">Листов</span><b>6</b></div>
+      <div class="k" data-i18n="tb_city_k">Город</div><div data-i18n="tb_city_v">САНКТ-ПЕТЕРБУРГ</div>
+      <div class="k" data-i18n="tb_date_k">Дата</div><div>12.2026</div>
+      <div class="t-scale"><span class="k" data-i18n="tb_scale">Масштаб</span><span>1:1</span></div>
+    </div>
+
+    <a class="scroll" href="#experience"><span data-i18n="scroll">Лист 01</span><span class="arr" aria-hidden="true">↓</span></a>
+  </section>
+
+  <!-- ============ SHEET 01 · EXPERIENCE ============ -->
+  <section class="sheet" id="experience" aria-labelledby="h-exp">
+    <div class="side" aria-hidden="true"><span data-i18n="side_exp">ПТ.2026 · Лист 01 · Опыт</span></div>
+    <div class="sheet-in">
+      <header class="sec-head">
+        <div class="sec-no" aria-hidden="true"><small data-i18n="sheet_word">Лист</small><b>01</b></div>
+        <h2 id="h-exp" data-i18n="nav_exp">Опыт</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+        <span class="sec-note" data-i18n="note_exp">Спецификация</span>
+      </header>
+
+      <div class="spec">
+        <div class="spec-head" aria-hidden="true">
+          <span data-i18n="th_pos">Поз.</span><span data-i18n="th_name">Наименование</span><span data-i18n="th_note">Примечание</span><span></span>
+        </div>
+        <details class="spec-row" id="exp-1" open>
+          <summary>
+            <span class="s-pos">1</span>
+            <span class="s-name"><b class="s-org" data-i18n="e1_org">NLP · классификация текстов и LLM</b><span class="s-role" data-i18n="e1_role">ML Research Intern · NLP / LLM</span></span>
+            <span class="s-note" data-i18n="e1_lead">Классификация текстовых обращений по сотням классов и дообучение LLM. macro-F1 вырос с 0.68 до 0.84.</span>
+            <span class="s-tog" aria-hidden="true"><i></i></span>
+          </summary>
+          <div class="spec-body">
+            <div class="spec-body-in">
+              <ul class="points"><li><span class="pt-no" aria-hidden="true">1.1</span><span data-i18n="e1_d1">RuBERT и XLM-RoBERTa на PyTorch и Hugging Face: многоклассовая классификация корпуса из 100 тыс.+ обращений.</span></li><li><span class="pt-no" aria-hidden="true">1.2</span><span data-i18n="e1_d2">macro-F1 с 0.68 до 0.84 (+16 п.п.) на сотнях несбалансированных классов: oversampling и разбор ошибок.</span></li><li><span class="pt-no" aria-hidden="true">1.3</span><span data-i18n="e1_d3">Qwen: SFT и LoRA / PEFT. Сравнил базовую и дообученную модели, разобрал ошибки генерации.</span></li><li><span class="pt-no" aria-hidden="true">1.4</span><span data-i18n="e1_d4">Все прогоны в MLflow: архитектуры и стратегии fine-tuning сравниваются воспроизводимо.</span></li></ul>
+              <ul class="tags"><li class="chip">NLP</li><li class="chip">RuBERT</li><li class="chip">XLM-RoBERTa</li><li class="chip">Qwen</li><li class="chip">LoRA / PEFT</li><li class="chip">Hugging Face</li><li class="chip">MLflow</li></ul>
+            </div>
+          </div>
+        </details>
+        <details class="spec-row" id="exp-2">
+          <summary>
+            <span class="s-pos">2</span>
+            <span class="s-name"><b class="s-org" data-i18n="e2_org">Яндекс Практикум</b><span class="s-role" data-i18n="e2_role">ML Research Intern · Recommender Systems</span></span>
+            <span class="s-note" data-i18n="e2_lead">Two-Tower retrieval на PyTorch, сравнение с ALS. Recall@100 на 4.1% выше baseline.</span>
+            <span class="s-tog" aria-hidden="true"><i></i></span>
+          </summary>
+          <div class="spec-body">
+            <div class="spec-body-in">
+              <ul class="points"><li><span class="pt-no" aria-hidden="true">2.1</span><span data-i18n="e2_d1">Two-Tower на PyTorch: эмбеддинги пользователей и объектов из пользовательских и контекстных признаков, обучающие пары.</span></li><li><span class="pt-no" aria-hidden="true">2.2</span><span data-i18n="e2_d2">Обучение на contrastive loss с in-batch negatives. Recall@100 на 4.1% выше baseline, сравнение с матричной факторизацией ALS.</span></li><li><span class="pt-no" aria-hidden="true">2.3</span><span data-i18n="e2_d3">Офлайн-пайплайн оценки: Recall@K и coverage, отдельный разбор холодного старта и popularity bias.</span></li></ul>
+              <ul class="tags"><li class="chip">RecSys</li><li class="chip">Two-Tower</li><li class="chip">PyTorch</li><li class="chip">Contrastive learning</li><li class="chip">ALS</li><li class="chip">Offline evaluation</li></ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHEET 02 · PROJECTS ============ -->
+  <section class="sheet" id="projects" aria-labelledby="h-proj">
+    <div class="side" aria-hidden="true"><span data-i18n="side_proj">ПТ.2026 · Лист 02 · Проекты</span></div>
+    <div class="sheet-in">
+      <header class="sec-head">
+        <div class="sec-no" aria-hidden="true"><small data-i18n="sheet_word">Лист</small><b>02</b></div>
+        <h2 id="h-proj" data-i18n="nav_proj">Проекты</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+        <span class="sec-note" data-i18n="note_proj">Сборочные узлы</span>
+      </header>
+
+      <div class="proj">
+        <div class="ptabs" role="group" data-i18n-attr="aria-label:proj_aria" aria-label="Выбор проекта">
+          <button type="button" class="ptab" id="ptab-1" aria-pressed="true" aria-controls="ppanel-1"><i aria-hidden="true">01</i><b data-i18n="p1_title">Dozor</b></button><button type="button" class="ptab" id="ptab-2" aria-pressed="false" aria-controls="ppanel-2"><i aria-hidden="true">02</i><b data-i18n="p2_title">SmetaLLM</b></button><button type="button" class="ptab" id="ptab-3" aria-pressed="false" aria-controls="ppanel-3"><i aria-hidden="true">03</i><b data-i18n="p3_title">dayilik</b></button>
+        </div>
+        <div class="pbody">
+          <figure class="pfig" aria-hidden="true">
+            <figcaption class="pfig-cap">
+              <span class="lab"><span data-i18n="fig_word">Деталь</span> <span id="fig-no">1</span> · <span data-i18n="fig_axo">аксонометрия</span></span>
+              <span class="view-hint hint-hover" data-i18n="fig_hint">ведите курсором — поворот</span>
+              <span class="view-hint hint-touch" data-i18n="fig_hint_touch">нажмите — поворот</span>
+            </figcaption>
+            <div class="pfig-area"><canvas id="part-canvas"></canvas></div>
+          </figure>
+          <div class="ppanels" aria-live="polite">
+          <article class="ppanel" id="ppanel-1" aria-labelledby="ptitle-1">
+            <span class="lab"><span data-i18n="fig_word">Деталь</span> 1</span>
+            <h3 id="ptitle-1" data-i18n="p1_title">Dozor</h3>
+            <p class="p-lead" data-i18n="p1_lead">Движок мониторинга новостей: шесть источников на входе, алерты и дайджесты на выходе.</p>
+            <p class="p-body" data-i18n="p1_body">Собирает новости из шести изданий, отсекает нерелевантное морфологией и контекстными правилами, схлопывает дубли по IDF, шлёт мгновенные алерты и дайджесты в Telegram. ML-моделей нет, и это осознанно: каждая правка фильтров идёт с цифрой до и после. F1 0.906 и 0.955 на двух последовательных слепых замерах, корпус из 9 938 записей, 800+ автотестов и CI. С января 2026 работает в бою на новостях о «Зените»; движок открыт под MIT, предмет слежки задаётся профилем.</p>
+            <ul class="tags"><li class="chip">Python</li><li class="chip">asyncio</li><li class="chip">pymorphy3</li><li class="chip">SQLite</li><li class="chip">pytest / CI</li></ul>
+            <a class="btn p-link" href="https://github.com/paulhowever/Dozor"><span data-i18n="p1_link">Код на GitHub</span><span class="arr" aria-hidden="true">→</span></a>
+          </article>
+          <article class="ppanel" id="ppanel-2" aria-labelledby="ptitle-2" hidden>
+            <span class="lab"><span data-i18n="fig_word">Деталь</span> 2</span>
+            <h3 id="ptitle-2" data-i18n="p2_title">SmetaLLM</h3>
+            <p class="p-lead" data-i18n="p2_lead">RAG и LLM-агент, который читает сметы Главгосэкспертизы.</p>
+            <p class="p-body" data-i18n="p2_body">Принимает XML-сметы, по одной или zip-архивом, валидирует по XSD, разбирает разделы, позиции и ресурсы, сверяет итоги. Гибридный поиск: pgvector и полнотекстовый поиск PostgreSQL, результаты объединяются взвешенно. Агент на tool calling считает детерминированно и ссылается на источники; поведение проверяют 13 QA-кейсов. Командный проект; на мне загрузка и обработка документов, пакетная загрузка и запросы по нескольким сметам.</p>
+            <ul class="tags"><li class="chip">RAG</li><li class="chip">pgvector</li><li class="chip">FastAPI</li><li class="chip">Tool calling</li><li class="chip">PostgreSQL</li></ul>
+            
+          </article>
+          <article class="ppanel" id="ppanel-3" aria-labelledby="ptitle-3" hidden>
+            <span class="lab"><span data-i18n="fig_word">Деталь</span> 3</span>
+            <h3 id="ptitle-3" data-i18n="p3_title">dayilik</h3>
+            <p class="p-lead" data-i18n="p3_lead">Telegram-планер, который читает план и сам ведёт день.</p>
+            <p class="p-body" data-i18n="p3_body">Читает план из чатов и пишет утренние брифы, напоминания, расписание пар, дедлайны, сводки по рынкам, итоги дня и недели. Архитектура на плагинах: ядро не импортирует фичи, границы слоёв стережёт тест. 6 000+ тестов, покрытие строк 93 %, выкат только после зелёного CI (ruff, pytest, pyright), откат одним скриптом. Гостевой режим: у каждого пользователя своя база и свой контекст, настройки в Telegram Mini App.</p>
+            <ul class="tags"><li class="chip">Python</li><li class="chip">aiogram 3</li><li class="chip">SQLite</li><li class="chip">GigaChat</li><li class="chip">Docker</li></ul>
+            
+          </article>
+          </div>
+        </div>
+      </div>
+      <div class="proj-foot">
+        <p class="proj-closing" data-i18n="proj_closing">ОСТАЛЬНОЕ В РЕПОЗИТОРИЯХ.</p>
+        <a class="btn" href="https://github.com/paulhowever"><span data-i18n="c_gh">github.com/paulhowever</span><span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHEET 03 · HACKATHONS ============ -->
+  <section class="sheet" id="hackathons" aria-labelledby="h-hack">
+    <div class="side" aria-hidden="true"><span data-i18n="side_hack">ПТ.2026 · Лист 03 · Хакатоны</span></div>
+    <div class="sheet-in">
+      <header class="sec-head">
+        <div class="sec-no" aria-hidden="true"><small data-i18n="sheet_word">Лист</small><b>03</b></div>
+        <h2 id="h-hack" data-i18n="nav_hack">Хакатоны</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+        <span class="sec-note" data-i18n="note_hack">Результаты · поз. 1–5</span>
+      </header>
+
+      <ol class="hack">
+        <li class="hcard">
+          <div class="badge"><b>01</b><small data-i18n="h1_badge">ПОБЕДА</small></div>
+          <div class="hcard-body">
+            <h3 data-i18n="h1_title">СберЗвук</h3>
+            <p class="h-meta"><span>2026</span></p>
+            <p data-i18n="h1_line">«Караоке-баттл»: поёшь строку и получаешь оценку попадания в мелодию и ритм. Бэкенд, ML и живой трекинг высоты голоса в браузере делал я.</p>
+          </div>
+        </li>
+        <li class="hcard">
+          <div class="badge"><b>01</b><small data-i18n="h2_badge">МЕСТО</small></div>
+          <div class="hcard-body">
+            <h3 data-i18n="h2_title">ITMO × RASCAR</h3>
+            <p class="h-meta"><span>2025</span></p>
+            <p data-i18n="h2_line">Кейс по рекомендательным системам. Наше решение на Two-Tower retrieval взяло первое место.</p>
+          </div>
+        </li>
+        <li class="hcard">
+          <div class="badge"><b>01</b><small data-i18n="h3_badge">ПОБЕДА</small></div>
+          <div class="hcard-body">
+            <h3 data-i18n="h3_title">Game Jam</h3>
+            <p class="h-meta"><span>2025</span></p>
+            <p data-i18n="h3_line">Nailzz, игра про бегающие гвозди. Вёл команду как project manager.</p>
+          </div>
+        </li>
+        <li class="hcard">
+          <div class="badge"><b>02</b><small data-i18n="h4_badge">МЕСТО</small></div>
+          <div class="hcard-body">
+            <h3 data-i18n="h4_title">Сбер</h3>
+            <p class="h-meta"><span>2025</span></p>
+            <p data-i18n="h4_line">ML-модель, которая прогнозирует свойства лекарственного препарата. Второе место.</p>
+          </div>
+        </li>
+        <li class="hcard">
+          <div class="badge"><b>03</b><small data-i18n="h5_badge">ТОП</small></div>
+          <div class="hcard-body">
+            <h3 data-i18n="h5_title">AI Product Hack · X5 Tech</h3>
+            <p class="h-meta"><span>2025</span></p>
+            <p data-i18n="h5_line">Кейс X5 Tech: ИИ-тренажёр деловых ситуаций и soft skills. Наша команда в топ-3 кейса.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ SHEET 04 · EDUCATION & STACK ============ -->
+  <section class="sheet" id="deps" aria-labelledby="h-deps">
+    <div class="side" aria-hidden="true"><span data-i18n="side_deps">ПТ.2026 · Лист 04 · Образование и стек</span></div>
+    <div class="sheet-in">
+      <header class="sec-head">
+        <div class="sec-no" aria-hidden="true"><small data-i18n="sheet_word">Лист</small><b>04</b></div>
+        <h2 id="h-deps" data-i18n="nav_deps">Образование и стек</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+        <span class="sec-note" data-i18n="note_deps">Материалы и инструмент</span>
+      </header>
+
+      <div class="deps">
+        <div class="edu">
+          <h3 class="lab col-label" data-i18n="edu_label">Образование</h3>
+          <article class="edu-item">
+            <p class="edu-top"><span class="edu-deg" data-i18n="ed1_degree">Бакалавриат</span><span class="edu-period">2024 — 2028</span></p>
+            <h4 data-i18n="ed1_org">Университет ИТМО</h4>
+            <p class="edu-prog" data-i18n="ed1_program">Инженерия искусственного интеллекта · специализация «ML-инженер»</p>
+            <ul class="edu-notes"><li data-i18n="ed1_n1">3-й курс. Машинное обучение, теория вероятностей, матстатистика, методы оптимизации, MLOps, инженерия данных.</li><li data-i18n="ed1_n2">Английский: C1.</li></ul>
+          </article>
+          <article class="edu-item">
+            <p class="edu-top"><span class="edu-deg" data-i18n="ed2_degree">Летняя школа</span><span class="edu-period">2023</span></p>
+            <h4 data-i18n="ed2_org">СПбГУ · МКН</h4>
+            <p class="edu-prog" data-i18n="ed2_program">Машинное обучение</p>
+            <ul class="edu-notes"><li data-i18n="ed2_n1">Летняя школа факультета математики и компьютерных наук СПбГУ.</li></ul>
+          </article>
+        </div>
+        <div class="stackcol">
+          <h3 class="lab col-label" data-i18n="stack_label">Стек</h3>
+          <p class="stack-h" data-i18n="stack_heading">Сначала замер, потом код</p>
+          <p class="stack-p" data-i18n="stack_par">Начинаю с данных и метрики: baseline, слепая разметка, цифра до и после каждой правки. Потом модель или правило, которое двигает эту цифру: от RuBERT и LoRA до гибридного поиска и агентов на tool calling. В конце сервис: API, очередь, тесты, CI, деплой и мониторинг.</p>
+          <ul class="stack"><li class="chip">Python</li><li class="chip">SQL</li><li class="chip">PyTorch</li><li class="chip">Hugging Face Transformers</li><li class="chip">LoRA / PEFT</li><li class="chip">RAG</li><li class="chip">pgvector</li><li class="chip">FAISS</li><li class="chip">CatBoost</li><li class="chip">MLflow</li><li class="chip">FastAPI</li><li class="chip">PostgreSQL</li><li class="chip">RabbitMQ</li><li class="chip">aiogram</li><li class="chip">Docker</li><li class="chip">pytest</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHEET 05 · CONTACT ============ -->
+  <section class="sheet" id="contact" aria-labelledby="h-contact">
+    <div class="side" aria-hidden="true"><span data-i18n="side_contact">ПТ.2026 · Лист 05 · Контакты</span></div>
+    <div class="sheet-in">
+      <header class="sec-head">
+        <div class="sec-no" aria-hidden="true"><small data-i18n="sheet_word">Лист</small><b>05</b></div>
+        <h2 id="h-contact" data-i18n="nav_contact">Контакты</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+        <span class="sec-note" data-i18n="note_contact">Основная надпись</span>
+      </header>
+
+      <div class="contact">
+        <div class="contact-lead">
+          <p class="big" data-i18n="contact_heading">Написать мне</p>
+          <ul class="meta"><li data-i18n="line1">САНКТ-ПЕТЕРБУРГ</li><li data-i18n="line2">ML-ИНЖЕНЕР · NLP / LLM</li></ul>
+        </div>
+        <div class="contact-rows">
+          <a class="c-row is-primary" href="https://t.me/paulhowever"><span class="k">Telegram</span><span class="v" data-i18n="c_tg">@paulhowever</span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="c-row" href="https://github.com/paulhowever"><span class="k">GitHub</span><span class="v" data-i18n="c_gh">github.com/paulhowever</span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="c-row" href="mailto:tischenkopavelval@gmail.com"><span class="k">E-mail</span><span class="v" data-i18n="c_em">tischenkopavelval@gmail.com</span><span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+    <footer class="endblock">
+      <div><span class="k" data-i18n="tb_dev_k">Разраб.</span><span data-i18n="brand_name">Павел Тищенко</span></div>
+      <div><span class="k" data-i18n="tb_sheet">Лист</span><span>05</span></div>
+      <div><span class="k" data-i18n="tb_scale">Масштаб</span><span>1:1</span></div>
+      <div><span class="k" data-i18n="tb_date_k">Дата</span><span>12.2026</span></div>
+    </footer>
+  </section>
+</main>
+
+<button class="pause" id="pause" type="button" data-state="playing" aria-label="Поставить анимацию на паузу">
+  <span class="pause-ic" aria-hidden="true"></span><span class="pause-tx" id="pause-tx">Пауза</span>
+</button>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= i18n (texts: content/site-content.json) ================= */
+  var I18N = {
+ "ru": {
+  "skip": "К содержанию",
+  "brand_mark": "ПТ",
+  "brand_aria": "Павел Тищенко — в начало",
+  "nav_aria": "Разделы",
+  "lang_aria": "Язык",
+  "nav_exp": "Опыт",
+  "nav_proj": "Проекты",
+  "nav_hack": "Хакатоны",
+  "nav_deps": "Образование и стек",
+  "nav_contact": "Контакты",
+  "hero_label": "Лист 00 · Общий вид",
+  "view_cap": "Вид А · 1:1",
+  "view_hint": "наведите — координаты",
+  "view_letter": "А",
+  "tb_aria": "Основная надпись",
+  "tb_dev_k": "Разраб.",
+  "tb_dev_v": "Тищенко П.",
+  "tb_title": "Общий вид",
+  "tb_code": "ПТ.2026.00",
+  "tb_sheet": "Лист",
+  "tb_sheets": "Листов",
+  "tb_city_k": "Город",
+  "tb_date_k": "Дата",
+  "tb_scale": "Масштаб",
+  "scroll": "Лист 01",
+  "sheet_word": "Лист",
+  "side_exp": "ПТ.2026 · Лист 01 · Опыт",
+  "side_proj": "ПТ.2026 · Лист 02 · Проекты",
+  "side_hack": "ПТ.2026 · Лист 03 · Хакатоны",
+  "side_deps": "ПТ.2026 · Лист 04 · Образование и стек",
+  "side_contact": "ПТ.2026 · Лист 05 · Контакты",
+  "note_exp": "Спецификация",
+  "note_proj": "Сборочные узлы",
+  "note_hack": "Результаты · поз. 1–5",
+  "note_deps": "Материалы и инструмент",
+  "note_contact": "Основная надпись",
+  "th_pos": "Поз.",
+  "th_name": "Наименование",
+  "th_note": "Примечание",
+  "proj_aria": "Выбор проекта",
+  "fig_word": "Деталь",
+  "fig_axo": "аксонометрия",
+  "fig_hint": "ведите курсором — поворот",
+  "fig_hint_touch": "нажмите — поворот",
+  "edu_label": "Образование",
+  "stack_label": "Стек",
+  "pause": "Пауза",
+  "play": "Пуск",
+  "pause_aria": "Поставить анимацию на паузу",
+  "play_aria": "Запустить анимацию",
+  "meta_title": "Павел Тищенко — ML / LLM",
+  "meta_desc": "Павел Тищенко, Санкт-Петербург. ML-инженер: NLP и LLM, рекомендательные системы, RAG и агенты. Опыт, проекты, хакатоны, контакты.",
+  "brand_name": "Павел Тищенко",
+  "name1": "Павел",
+  "name2": "Тищенко",
+  "dim_top": "Университет ИТМО · 2024 — 2028",
+  "line1": "САНКТ-ПЕТЕРБУРГ",
+  "line2": "ML-ИНЖЕНЕР · NLP / LLM",
+  "tb_city_v": "САНКТ-ПЕТЕРБУРГ",
+  "work_label": "ОПЫТ",
+  "work1": "NLP / LLM · классификация текстов, дообучение Qwen",
+  "work2": "Яндекс Практикум · рекомендательные системы",
+  "now_label": "СЕЙЧАС / ДЕК 2026",
+  "now_text": "ИТМО, 3 курс · RAG и LLM-агенты",
+  "e1_org": "NLP · классификация текстов и LLM",
+  "e1_role": "ML Research Intern · NLP / LLM",
+  "e1_lead": "Классификация текстовых обращений по сотням классов и дообучение LLM. macro-F1 вырос с 0.68 до 0.84.",
+  "e1_d1": "RuBERT и XLM-RoBERTa на PyTorch и Hugging Face: многоклассовая классификация корпуса из 100 тыс.+ обращений.",
+  "e1_d2": "macro-F1 с 0.68 до 0.84 (+16 п.п.) на сотнях несбалансированных классов: oversampling и разбор ошибок.",
+  "e1_d3": "Qwen: SFT и LoRA / PEFT. Сравнил базовую и дообученную модели, разобрал ошибки генерации.",
+  "e1_d4": "Все прогоны в MLflow: архитектуры и стратегии fine-tuning сравниваются воспроизводимо.",
+  "e2_org": "Яндекс Практикум",
+  "e2_role": "ML Research Intern · Recommender Systems",
+  "e2_lead": "Two-Tower retrieval на PyTorch, сравнение с ALS. Recall@100 на 4.1% выше baseline.",
+  "e2_d1": "Two-Tower на PyTorch: эмбеддинги пользователей и объектов из пользовательских и контекстных признаков, обучающие пары.",
+  "e2_d2": "Обучение на contrastive loss с in-batch negatives. Recall@100 на 4.1% выше baseline, сравнение с матричной факторизацией ALS.",
+  "e2_d3": "Офлайн-пайплайн оценки: Recall@K и coverage, отдельный разбор холодного старта и popularity bias.",
+  "p1_title": "Dozor",
+  "p1_lead": "Движок мониторинга новостей: шесть источников на входе, алерты и дайджесты на выходе.",
+  "p1_body": "Собирает новости из шести изданий, отсекает нерелевантное морфологией и контекстными правилами, схлопывает дубли по IDF, шлёт мгновенные алерты и дайджесты в Telegram. ML-моделей нет, и это осознанно: каждая правка фильтров идёт с цифрой до и после. F1 0.906 и 0.955 на двух последовательных слепых замерах, корпус из 9 938 записей, 800+ автотестов и CI. С января 2026 работает в бою на новостях о «Зените»; движок открыт под MIT, предмет слежки задаётся профилем.",
+  "p1_link": "Код на GitHub",
+  "p2_title": "SmetaLLM",
+  "p2_lead": "RAG и LLM-агент, который читает сметы Главгосэкспертизы.",
+  "p2_body": "Принимает XML-сметы, по одной или zip-архивом, валидирует по XSD, разбирает разделы, позиции и ресурсы, сверяет итоги. Гибридный поиск: pgvector и полнотекстовый поиск PostgreSQL, результаты объединяются взвешенно. Агент на tool calling считает детерминированно и ссылается на источники; поведение проверяют 13 QA-кейсов. Командный проект; на мне загрузка и обработка документов, пакетная загрузка и запросы по нескольким сметам.",
+  "p3_title": "dayilik",
+  "p3_lead": "Telegram-планер, который читает план и сам ведёт день.",
+  "p3_body": "Читает план из чатов и пишет утренние брифы, напоминания, расписание пар, дедлайны, сводки по рынкам, итоги дня и недели. Архитектура на плагинах: ядро не импортирует фичи, границы слоёв стережёт тест. 6 000+ тестов, покрытие строк 93 %, выкат только после зелёного CI (ruff, pytest, pyright), откат одним скриптом. Гостевой режим: у каждого пользователя своя база и свой контекст, настройки в Telegram Mini App.",
+  "proj_closing": "ОСТАЛЬНОЕ В РЕПОЗИТОРИЯХ.",
+  "h1_badge": "ПОБЕДА",
+  "h1_title": "СберЗвук",
+  "h1_line": "«Караоке-баттл»: поёшь строку и получаешь оценку попадания в мелодию и ритм. Бэкенд, ML и живой трекинг высоты голоса в браузере делал я.",
+  "h2_badge": "МЕСТО",
+  "h2_title": "ITMO × RASCAR",
+  "h2_line": "Кейс по рекомендательным системам. Наше решение на Two-Tower retrieval взяло первое место.",
+  "h3_badge": "ПОБЕДА",
+  "h3_title": "Game Jam",
+  "h3_line": "Nailzz, игра про бегающие гвозди. Вёл команду как project manager.",
+  "h4_badge": "МЕСТО",
+  "h4_title": "Сбер",
+  "h4_line": "ML-модель, которая прогнозирует свойства лекарственного препарата. Второе место.",
+  "h5_badge": "ТОП",
+  "h5_title": "AI Product Hack · X5 Tech",
+  "h5_line": "Кейс X5 Tech: ИИ-тренажёр деловых ситуаций и soft skills. Наша команда в топ-3 кейса.",
+  "ed1_org": "Университет ИТМО",
+  "ed1_degree": "Бакалавриат",
+  "ed1_program": "Инженерия искусственного интеллекта · специализация «ML-инженер»",
+  "ed1_n1": "3-й курс. Машинное обучение, теория вероятностей, матстатистика, методы оптимизации, MLOps, инженерия данных.",
+  "ed1_n2": "Английский: C1.",
+  "ed2_org": "СПбГУ · МКН",
+  "ed2_degree": "Летняя школа",
+  "ed2_program": "Машинное обучение",
+  "ed2_n1": "Летняя школа факультета математики и компьютерных наук СПбГУ.",
+  "stack_heading": "Сначала замер, потом код",
+  "stack_par": "Начинаю с данных и метрики: baseline, слепая разметка, цифра до и после каждой правки. Потом модель или правило, которое двигает эту цифру: от RuBERT и LoRA до гибридного поиска и агентов на tool calling. В конце сервис: API, очередь, тесты, CI, деплой и мониторинг.",
+  "contact_heading": "Написать мне",
+  "c_tg": "@paulhowever",
+  "c_gh": "github.com/paulhowever",
+  "c_em": "tischenkopavelval@gmail.com"
+ },
+ "en": {
+  "skip": "Skip to content",
+  "brand_mark": "PT",
+  "brand_aria": "Pavel Tischenko — back to top",
+  "nav_aria": "Sections",
+  "lang_aria": "Language",
+  "nav_exp": "Experience",
+  "nav_proj": "Projects",
+  "nav_hack": "Hackathons",
+  "nav_deps": "Education & stack",
+  "nav_contact": "Contact",
+  "hero_label": "Sheet 00 · General view",
+  "view_cap": "View A · 1:1",
+  "view_hint": "hover for coordinates",
+  "view_letter": "A",
+  "tb_aria": "Title block",
+  "tb_dev_k": "Drawn",
+  "tb_dev_v": "Tischenko P.",
+  "tb_title": "General view",
+  "tb_code": "PT.2026.00",
+  "tb_sheet": "Sheet",
+  "tb_sheets": "Sheets",
+  "tb_city_k": "City",
+  "tb_date_k": "Date",
+  "tb_scale": "Scale",
+  "scroll": "Sheet 01",
+  "sheet_word": "Sheet",
+  "side_exp": "PT.2026 · Sheet 01 · Experience",
+  "side_proj": "PT.2026 · Sheet 02 · Projects",
+  "side_hack": "PT.2026 · Sheet 03 · Hackathons",
+  "side_deps": "PT.2026 · Sheet 04 · Education & stack",
+  "side_contact": "PT.2026 · Sheet 05 · Contact",
+  "note_exp": "Parts list",
+  "note_proj": "Assemblies",
+  "note_hack": "Results · pos. 1–5",
+  "note_deps": "Materials and tools",
+  "note_contact": "Title block",
+  "th_pos": "Pos.",
+  "th_name": "Item",
+  "th_note": "Note",
+  "proj_aria": "Choose a project",
+  "fig_word": "Part",
+  "fig_axo": "axonometric view",
+  "fig_hint": "move the cursor to turn",
+  "fig_hint_touch": "tap to spin",
+  "edu_label": "Education",
+  "stack_label": "Stack",
+  "pause": "Pause",
+  "play": "Play",
+  "pause_aria": "Pause the animation",
+  "play_aria": "Play the animation",
+  "meta_title": "Pavel Tischenko — ML / LLM",
+  "meta_desc": "Pavel Tischenko, Saint Petersburg. ML engineer: NLP and LLMs, recommender systems, RAG and agents. Experience, projects, hackathons, contacts.",
+  "brand_name": "Pavel Tischenko",
+  "name1": "Pavel",
+  "name2": "Tischenko",
+  "dim_top": "ITMO University · 2024 — 2028",
+  "line1": "SAINT PETERSBURG",
+  "line2": "ML ENGINEER · NLP / LLM",
+  "tb_city_v": "SAINT PETERSBURG",
+  "work_label": "EXPERIENCE",
+  "work1": "NLP / LLM · text classification, Qwen fine-tuning",
+  "work2": "Yandex Practicum · recommender systems",
+  "now_label": "NOW / DEC 2026",
+  "now_text": "ITMO, year 3 · RAG and LLM agents",
+  "e1_org": "NLP · text classification & LLMs",
+  "e1_role": "ML Research Intern · NLP / LLM",
+  "e1_lead": "Text classification across hundreds of classes, plus LLM fine-tuning. Macro-F1 up from 0.68 to 0.84.",
+  "e1_d1": "RuBERT and XLM-RoBERTa in PyTorch and Hugging Face for multi-class classification of a 100K+ request corpus.",
+  "e1_d2": "Macro-F1 from 0.68 to 0.84 (+16 pp) across hundreds of imbalanced classes, through oversampling and error analysis.",
+  "e1_d3": "Fine-tuned Qwen with SFT and LoRA / PEFT, compared base and adapted models, dug into generation errors.",
+  "e1_d4": "Every run tracked in MLflow, so architectures and fine-tuning strategies compare reproducibly.",
+  "e2_org": "Yandex Practicum",
+  "e2_role": "ML Research Intern · Recommender Systems",
+  "e2_lead": "Two-Tower retrieval in PyTorch, benchmarked against ALS. Recall@100 4.1% above the baseline.",
+  "e2_d1": "A Two-Tower model in PyTorch: user and item embeddings built from user and context features, plus training pairs.",
+  "e2_d2": "Trained with contrastive loss and in-batch negatives. Recall@100 4.1% above the baseline, benchmarked against ALS matrix factorisation.",
+  "e2_d3": "An offline evaluation pipeline: Recall@K and coverage, with a separate look at cold start and popularity bias.",
+  "p1_title": "Dozor",
+  "p1_lead": "A news-monitoring engine: six sources in, alerts and digests out.",
+  "p1_body": "Collects news from six outlets, filters out the irrelevant with morphology and context rules, collapses duplicates with IDF, and sends instant alerts and digests to Telegram. No ML models, on purpose: every filter change ships with a before-and-after number. F1 0.906 and 0.955 on two consecutive blind evaluations, a corpus of 9,938 items, 800+ automated tests and CI. In production since January 2026 on FC Zenit news; the engine is open under MIT, and the subject it watches is set by a profile.",
+  "p1_link": "Source on GitHub",
+  "p2_title": "SmetaLLM",
+  "p2_lead": "RAG and an LLM agent that reads state construction cost estimates.",
+  "p2_body": "Takes XML cost estimates, one at a time or as a zip archive, validates them against XSD, parses sections, line items and resources, and checks the totals. Hybrid search: pgvector plus PostgreSQL full-text search, merged by weighted score. A tool-calling agent computes deterministically and cites its sources; its behaviour is checked against 13 QA cases. A team project: my part is document ingestion and processing, batch upload and multi-document queries.",
+  "p3_title": "dayilik",
+  "p3_lead": "A Telegram planner that reads the plan and runs the day.",
+  "p3_body": "Reads the plan from chats and writes morning briefs, reminders, class schedules, deadlines, market summaries, daily and weekly wrap-ups. Plugin architecture: the core never imports features, and a test guards the layer boundaries. 6,000+ tests, 93% line coverage, deploys only after green CI (ruff, pytest, pyright), one-script rollback. Guest mode: every user gets their own database and context, with settings in a Telegram Mini App.",
+  "proj_closing": "THE REST LIVES IN THE REPOS.",
+  "h1_badge": "WIN",
+  "h1_title": "SberZvuk",
+  "h1_line": "Karaoke Battle: sing a line, get scored on pitch and rhythm. I built the backend, the ML and live in-browser pitch tracking.",
+  "h2_badge": "PLACE",
+  "h2_title": "ITMO × RASCAR",
+  "h2_line": "A recommender-systems case. Our Two-Tower retrieval solution took first place.",
+  "h3_badge": "WIN",
+  "h3_title": "Game Jam",
+  "h3_line": "Nailzz, a game about runaway nails. I ran the team as project manager.",
+  "h4_badge": "PLACE",
+  "h4_title": "Sber",
+  "h4_line": "An ML model that predicts the properties of a drug compound. Second place.",
+  "h5_badge": "TOP",
+  "h5_title": "AI Product Hack · X5 Tech",
+  "h5_line": "The X5 Tech case: an AI trainer for business situations and soft skills. Our team made the top 3.",
+  "ed1_org": "ITMO University",
+  "ed1_degree": "B.Sc.",
+  "ed1_program": "Artificial Intelligence Engineering · ML Engineer track",
+  "ed1_n1": "Year 3. Machine learning, probability, mathematical statistics, optimisation methods, MLOps, data engineering.",
+  "ed1_n2": "English: C1.",
+  "ed2_org": "SPbU · Mathematics and Computer Science",
+  "ed2_degree": "Summer school",
+  "ed2_program": "Machine Learning",
+  "ed2_n1": "Summer school of the SPbU Faculty of Mathematics and Computer Science.",
+  "stack_heading": "Measure first, then build",
+  "stack_par": "I start with the data and a metric: a baseline, blind labelling, a number before and after every change. Then comes the model or rule that moves that number, from RuBERT and LoRA to hybrid search and tool-calling agents. It ships as a service: an API, a queue, tests, CI, deployment and monitoring.",
+  "contact_heading": "Get in touch",
+  "c_tg": "@paulhowever",
+  "c_gh": "github.com/paulhowever",
+  "c_em": "tischenkopavelval@gmail.com"
+ }
+};
+
+  var lang = 'ru';
+  var hooks = [];
+  function T(k){ return I18N[lang][k]; }
+
+  function setLang(l, silent){
+    if(!I18N[l]) l = 'ru';
+    lang = l;
+    var d = I18N[l];
+    document.documentElement.lang = l;
+    document.title = d.meta_title;
+    var md = document.querySelector('meta[name="description"]');
+    if(md) md.setAttribute('content', d.meta_desc);
+    var i, els = document.querySelectorAll('[data-i18n]');
+    for(i = 0; i < els.length; i++){ var v = d[els[i].getAttribute('data-i18n')]; if(v != null) els[i].textContent = v; }
+    els = document.querySelectorAll('[data-i18n-attr]');
+    for(i = 0; i < els.length; i++){
+      els[i].getAttribute('data-i18n-attr').split(';').forEach(function(pair){
+        var p = pair.split(':'); var val = d[(p[1] || '').trim()];
+        if(val != null) els[i].setAttribute(p[0].trim(), val);
+      });
+    }
+    els = document.querySelectorAll('.lang button');
+    for(i = 0; i < els.length; i++) els[i].setAttribute('aria-pressed', String(els[i].getAttribute('data-lang') === l));
+    hooks.forEach(function(fn){ fn(); });
+    if(!silent){
+      try{
+        var u = new URL(window.location.href);
+        if(l === 'ru') u.searchParams.delete('lang'); else u.searchParams.set('lang', l);
+        history.replaceState(null, '', u.toString());
+      }catch(e){}
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.lang button'), function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+  });
+
+  /* ================= experience: links from the hero open the entry ================= */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function(a){
+    a.addEventListener('click', function(){
+      var d = document.getElementById(a.getAttribute('data-open'));
+      if(d) d.open = true;
+    });
+  });
+
+  /* ================= animation engine (shared by both drawings) ================= */
+  var pauseBtn = document.getElementById('pause');
+  var pauseTx = document.getElementById('pause-tx');
+  var mqReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var paused = !!mqReduce.matches, raf = 0, last = 0, visuals = [];
+
+  var LINE = '#DCEBFF', ACC = '#FFD23F', PANEL = '#0A2460', MUTED = '#A6BEEA';
+  var F_COND = '"IBM Plex Sans Condensed","DIN Alternate","Arial Narrow","Helvetica Neue",Arial,sans-serif';
+  var F_MONO = '"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace';
+  var TAU = Math.PI * 2;
+  function la(a){ return 'rgba(220,235,255,' + a + ')'; }
+  function aa(a){ return 'rgba(255,210,63,' + a + ')'; }
+  function px(v){ return Math.round(v) + 0.5; }
+  function line(ctx, x1, y1, x2, y2){ ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+  function circle(ctx, x, y, r){ ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); }
+  function spacing(ctx, v){ if('letterSpacing' in ctx) ctx.letterSpacing = v; }
+  function arrow(ctx, x, y, dir){ // filled arrowhead pointing along dir (+1 right, -1 left)
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 10 * dir, y - 3.2); ctx.lineTo(x - 10 * dir, y + 3.2); ctx.closePath(); ctx.fill();
+  }
+  function crosshair(v, ctx){
+    if(!v.pointer) return;
+    var p = v.pointer;
+    ctx.setLineDash([2, 4]); ctx.strokeStyle = la(0.3); ctx.lineWidth = 1;
+    line(ctx, px(p.x), 0, px(p.x), v.H); line(ctx, 0, px(p.y), v.W, px(p.y));
+    ctx.setLineDash([]);
+    ctx.font = '400 9.5px ' + F_MONO; spacing(ctx, '0px'); ctx.fillStyle = la(0.75);
+    var right = p.x > v.W - 110;
+    ctx.textAlign = right ? 'right' : 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText('x ' + Math.round(p.x) + ' · y ' + Math.round(p.y), p.x + (right ? -8 : 8), p.y > 20 ? p.y - 7 : p.y + 14);
+  }
+
+  function anyVisible(){ for(var i = 0; i < visuals.length; i++) if(visuals[i].inView) return true; return false; }
+  function running(){ return !paused && !document.hidden && anyVisible(); }
+  function frame(ts){
+    raf = 0;
+    var dt = Math.min(0.05, Math.max(0, (ts - last) / 1000)); last = ts;
+    visuals.forEach(function(v){ if(v.inView){ v.t += dt; if(v.impl.step) v.impl.step(v, dt); v.draw(); } });
+    if(running()) raf = requestAnimationFrame(frame);
+  }
+  function sync(){
+    if(running()){ if(!raf){ last = performance.now(); raf = requestAnimationFrame(frame); } }
+    else { if(raf){ cancelAnimationFrame(raf); raf = 0; } visuals.forEach(function(v){ v.draw(); }); }
+    if(pauseBtn){
+      pauseBtn.setAttribute('data-state', paused ? 'paused' : 'playing');
+      pauseBtn.setAttribute('aria-label', paused ? T('play_aria') : T('pause_aria'));
+      pauseTx.textContent = paused ? T('play') : T('pause');
+    }
+  }
+  function makeVis(canvas, impl){
+    var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+    if(!ctx) return null;
+    var v = { canvas: canvas, ctx: ctx, W: 0, H: 0, dpr: 1, inView: true, pointer: null, t: 0, impl: impl };
+    v.draw = function(){
+      if(!v.W) return;
+      ctx.setTransform(v.dpr, 0, 0, v.dpr, 0, 0);
+      ctx.clearRect(0, 0, v.W, v.H);
+      ctx.lineCap = 'butt'; ctx.lineJoin = 'miter'; ctx.lineWidth = 1; ctx.setLineDash([]);
+      impl.draw(v, ctx);
+    };
+    v.resize = function(){
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      if(!w || !h) return;
+      var nd = Math.min(2, window.devicePixelRatio || 1);
+      if(w !== v.W || h !== v.H || nd !== v.dpr){
+        v.W = w; v.H = h; v.dpr = nd;
+        canvas.width = Math.round(w * nd); canvas.height = Math.round(h * nd);
+      }
+      if(impl.layout) impl.layout(v);
+      v.draw();
+    };
+    var local = function(e){ var r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    canvas.addEventListener('pointermove', function(e){
+      if(e.pointerType === 'touch') return;
+      v.pointer = local(e);
+      if(!running()) v.draw();
+    });
+    canvas.addEventListener('pointerleave', function(){ v.pointer = null; if(!running()) v.draw(); });
+    canvas.addEventListener('pointerdown', function(e){
+      if(impl.down) impl.down(v, local(e));
+      if(!running()){ for(var i = 0; i < 20; i++){ if(impl.step) impl.step(v, 1 / 30); } v.draw(); }
+    });
+    if('ResizeObserver' in window) new ResizeObserver(function(){ v.resize(); }).observe(canvas);
+    else window.addEventListener('resize', v.resize);
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){ v.inView = en[0].isIntersecting; sync(); }, { threshold: 0.02 }).observe(canvas);
+    }
+    visuals.push(v);
+    v.resize();
+    return v;
+  }
+
+  /* ================= view A: drafting marks around the portrait ================= */
+  var portrait = document.getElementById('portrait');
+  var heroVis = makeVis(document.getElementById('view-canvas'), {
+    layout: function(v){
+      var pr = portrait.getBoundingClientRect(), cr = v.canvas.getBoundingClientRect();
+      v.cx = pr.left + pr.width / 2 - cr.left;
+      v.cy = pr.top + pr.height / 2 - cr.top;
+      v.r = pr.width / 2;
+    },
+    draw: function(v, ctx){
+      var W = v.W, H = v.H, cx = v.cx, cy = v.cy, r = v.r, t = v.t, x, y, k, L;
+      // rulers along the top and left edges
+      ctx.strokeStyle = la(0.32);
+      for(x = 8; x < W; x += 8){ L = x % 40 === 0 ? 9 : 4; line(ctx, px(x), 0, px(x), L); }
+      for(y = 8; y < H; y += 8){ L = y % 40 === 0 ? 9 : 4; line(ctx, 0, px(y), L, px(y)); }
+      // centre lines (dash-dot)
+      ctx.setLineDash([16, 4, 2, 4]); ctx.strokeStyle = la(0.4);
+      line(ctx, 22, px(cy), W - 22, px(cy));
+      line(ctx, px(cx), 18, px(cx), H - 18);
+      ctx.setLineDash([]);
+      // construction circles
+      ctx.strokeStyle = la(0.42); circle(ctx, cx, cy, r + 16);
+      ctx.setLineDash([3, 5]); ctx.lineDashOffset = -t * 6; ctx.strokeStyle = la(0.26); circle(ctx, cx, cy, r + 42);
+      ctx.setLineDash([]); ctx.lineDashOffset = 0;
+      // degree ticks
+      ctx.strokeStyle = la(0.5);
+      for(k = 0; k < 72; k++){
+        var an = k * TAU / 72, o = r + 16 + (k % 18 === 0 ? 10 : (k % 6 === 0 ? 6 : 3));
+        line(ctx, cx + Math.cos(an) * (r + 16), cy + Math.sin(an) * (r + 16), cx + Math.cos(an) * o, cy + Math.sin(an) * o);
+      }
+      // compass sweep
+      var sw = t * 0.32 - Math.PI / 2;
+      ctx.strokeStyle = aa(0.9); ctx.lineWidth = 1.2;
+      line(ctx, cx + Math.cos(sw) * (r + 4), cy + Math.sin(sw) * (r + 4), cx + Math.cos(sw) * (r + 42), cy + Math.sin(sw) * (r + 42));
+      ctx.beginPath(); ctx.arc(cx, cy, r + 42, sw - 0.32, sw); ctx.stroke();
+      ctx.fillStyle = ACC; ctx.beginPath(); ctx.arc(cx + Math.cos(sw) * (r + 42), cy + Math.sin(sw) * (r + 42), 2.6, 0, TAU); ctx.fill();
+      ctx.lineWidth = 1;
+      // section markers on the horizontal centre line
+      var mx = Math.max(30, cx - r - 92), Mx = Math.min(W - 30, cx + r + 92);
+      ctx.fillStyle = LINE; ctx.strokeStyle = LINE; ctx.lineWidth = 2;
+      line(ctx, mx - 12, px(cy), mx + 4, px(cy)); line(ctx, Mx - 4, px(cy), Mx + 12, px(cy));
+      ctx.lineWidth = 1;
+      line(ctx, px(mx - 12), cy, px(mx - 12), cy - 22); line(ctx, px(Mx + 12), cy, px(Mx + 12), cy - 22);
+      ctx.fillStyle = LINE; arrow(ctx, mx + 6, cy - 22, 1); arrow(ctx, Mx - 6, cy - 22, -1);
+      line(ctx, mx - 12, px(cy - 22), mx - 2, px(cy - 22)); line(ctx, Mx + 2, px(cy - 22), Mx + 12, px(cy - 22));
+      ctx.font = '600 14px ' + F_COND; spacing(ctx, '0px'); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(T('view_letter'), mx - 12, cy - 30); ctx.fillText(T('view_letter'), Mx + 12, cy - 30);
+      // diameter dimension below
+      var dy = cy + r + 64;
+      if(dy < H - 18){
+        ctx.strokeStyle = la(0.55);
+        line(ctx, px(cx - r), cy + 10, px(cx - r), dy + 8); line(ctx, px(cx + r), cy + 10, px(cx + r), dy + 8);
+        ctx.strokeStyle = la(0.8); line(ctx, cx - r, px(dy), cx + r, px(dy));
+        ctx.fillStyle = la(0.95); arrow(ctx, cx - r + 1, px(dy), -1); arrow(ctx, cx + r - 1, px(dy), 1);
+        var lbl = '\u00D8 ' + Math.round(r * 2);
+        ctx.font = '400 11.5px ' + F_MONO; spacing(ctx, '1px');
+        var tw = ctx.measureText(lbl).width;
+        ctx.fillStyle = PANEL; ctx.fillRect(cx - tw / 2 - 6, dy - 16, tw + 12, 13);
+        ctx.fillStyle = LINE; ctx.textAlign = 'center'; ctx.fillText(lbl, cx, dy - 5);
+      }
+      crosshair(v, ctx);
+    }
+  });
+
+  /* ================= projects: tabs + rotating part drawing ================= */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.ptab'));
+  var panels = tabs.map(function(b){ return document.getElementById(b.getAttribute('aria-controls')); });
+  var figNo = document.getElementById('fig-no');
+
+  function prism(n, rad, h, rot){
+    var V = [], i, a;
+    for(i = 0; i < n; i++){ a = rot + i * TAU / n; V.push([Math.cos(a) * rad, -h / 2, Math.sin(a) * rad]); }
+    for(i = 0; i < n; i++){ a = rot + i * TAU / n; V.push([Math.cos(a) * rad, h / 2, Math.sin(a) * rad]); }
+    return { n: n, V: V, rot: rot };
+  }
+  var SHAPES = [prism(4, 1, 1.414, Math.PI / 4), prism(6, 1.02, 0.74, 0), prism(28, 0.86, 1.5, 0)];
+
+  var partVis = makeVis(document.getElementById('part-canvas'), {
+    layout: function(v){ if(v.yaw == null){ v.yaw = 0.5; v.pitch = -0.52; v.spin = 0; v.shape = 0; v.grow = 1; } },
+    step: function(v, dt){
+      var speed = 0.32;
+      if(v.pointer){ speed = (v.pointer.x / v.W - 0.5) * 2.6; v.pitch += ((-0.2 - (v.pointer.y / v.H) * 0.75) - v.pitch) * Math.min(1, dt * 4); }
+      v.spin *= Math.max(0, 1 - dt * 1.6);
+      v.yaw += (speed + v.spin) * dt;
+      if(v.grow < 1) v.grow = Math.min(1, v.grow + dt * 3.2);
+    },
+    down: function(v){ v.spin += 5; },
+    draw: function(v, ctx){
+      var W = v.W, H = v.H, S = Math.min(W * 0.27, H * 0.3), cx = W / 2, cy = H * 0.44;
+      if(!running()){
+        if(v.pointer) v.pitch = -0.2 - (v.pointer.y / H) * 0.75;
+        v.grow = 1;
+      }
+      var g = 1 - Math.pow(1 - v.grow, 3);
+      var sh = SHAPES[v.shape], n = sh.n, cy0 = Math.cos(v.yaw), sy0 = Math.sin(v.yaw), cp = Math.cos(v.pitch), sp = Math.sin(v.pitch);
+      function rot(p){
+        var x = p[0] * cy0 - p[2] * sy0, z = p[0] * sy0 + p[2] * cy0;
+        var y = p[1] * cp - z * sp, z2 = p[1] * sp + z * cp;
+        return [x, y, z2];
+      }
+      var P = sh.V.map(function(p){ var q = rot(p); return [cx + q[0] * S * g, cy + q[1] * S * g, q[2]]; });
+      // face visibility: viewer looks along +z, so a face is visible when its rotated normal has z < 0
+      var topVis = rot([0, -1, 0])[2] < 0, botVis = !topVis, side = [], i, j, nx;
+      for(i = 0; i < n; i++){ var am = sh.rot + (i + 0.5) * TAU / n; side.push(rot([Math.cos(am), 0, Math.sin(am)])[2] < 0); }
+      // centre lines
+      ctx.setLineDash([14, 4, 2, 4]); ctx.strokeStyle = la(0.3);
+      line(ctx, px(cx), 14, px(cx), H - 14); line(ctx, 14, px(cy), W - 14, px(cy));
+      ctx.setLineDash([]);
+      function edge(a, b, vis){
+        ctx.setLineDash(vis ? [] : [4, 4]);
+        ctx.strokeStyle = vis ? LINE : la(0.3); ctx.lineWidth = vis ? 1.4 : 1;
+        line(ctx, P[a][0], P[a][1], P[b][0], P[b][1]);
+      }
+      for(i = 0; i < n; i++){
+        j = (i + 1) % n;
+        edge(i, j, topVis || side[i]);
+        edge(n + i, n + j, botVis || side[i]);
+        var prev = (i - 1 + n) % n, silh = side[prev] !== side[i];
+        if(n <= 8) edge(i, n + i, side[prev] || side[i]);
+        else if(silh) edge(i, n + i, true);
+      }
+      ctx.setLineDash([]); ctx.lineWidth = 1;
+      // accent: one highlighted vertex with a leader and a balloon
+      var lead = P[0], bx = Math.min(W - 24, lead[0] + 46), by = Math.max(20, lead[1] - 40);
+      ctx.strokeStyle = la(0.7); line(ctx, lead[0], lead[1], bx - 9, by + 6);
+      ctx.fillStyle = ACC; ctx.beginPath(); ctx.arc(lead[0], lead[1], 2.8, 0, TAU); ctx.fill();
+      ctx.fillStyle = PANEL; ctx.beginPath(); ctx.arc(bx, by, 10, 0, TAU); ctx.fill();
+      ctx.strokeStyle = ACC; circle(ctx, bx, by, 10);
+      ctx.fillStyle = ACC; ctx.font = '400 10.5px ' + F_MONO; spacing(ctx, '0px'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(v.shape + 1), bx, by + 0.5); ctx.textBaseline = 'alphabetic';
+      // overall width dimension
+      var minX = 1e9, maxX = -1e9, maxY = -1e9;
+      P.forEach(function(p){ if(p[0] < minX) minX = p[0]; if(p[0] > maxX) maxX = p[0]; if(p[1] > maxY) maxY = p[1]; });
+      var dy = Math.min(H - 22, maxY + 34);
+      ctx.strokeStyle = la(0.5);
+      line(ctx, px(minX), maxY + 8, px(minX), dy + 7); line(ctx, px(maxX), maxY + 8, px(maxX), dy + 7);
+      ctx.strokeStyle = la(0.8); line(ctx, minX, px(dy), maxX, px(dy));
+      ctx.fillStyle = la(0.95); arrow(ctx, minX + 1, px(dy), -1); arrow(ctx, maxX - 1, px(dy), 1);
+      var lbl = String(Math.round(maxX - minX));
+      ctx.font = '400 11px ' + F_MONO; spacing(ctx, '1px');
+      nx = ctx.measureText(lbl).width;
+      ctx.fillStyle = PANEL; ctx.fillRect(cx - nx / 2 - 6, dy - 15, nx + 12, 13);
+      ctx.fillStyle = LINE; ctx.textAlign = 'center'; ctx.fillText(lbl, (minX + maxX) / 2, dy - 4);
+      crosshair(v, ctx);
+    }
+  });
+
+  function selectTab(i, focus){
+    tabs.forEach(function(b, j){
+      b.setAttribute('aria-pressed', String(j === i));
+      if(panels[j]) panels[j].hidden = j !== i;
+    });
+    if(figNo) figNo.textContent = String(i + 1);
+    if(focus) tabs[i].focus();
+    if(partVis){ partVis.shape = i % SHAPES.length; partVis.grow = running() ? 0 : 1; partVis.spin += running() ? 2.5 : 0; partVis.draw(); }
+  }
+  tabs.forEach(function(b, i){
+    b.addEventListener('click', function(){ selectTab(i); });
+    b.addEventListener('keydown', function(e){
+      var n = tabs.length, to = -1;
+      if(e.key === 'ArrowRight' || e.key === 'ArrowDown') to = (i + 1) % n;
+      else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') to = (i - 1 + n) % n;
+      else if(e.key === 'Home') to = 0;
+      else if(e.key === 'End') to = n - 1;
+      if(to >= 0){ e.preventDefault(); selectTab(to, true); }
+    });
+  });
+
+  /* ================= wiring ================= */
+  document.addEventListener('visibilitychange', sync);
+  if(mqReduce.addEventListener) mqReduce.addEventListener('change', function(e){ if(e.matches){ paused = true; sync(); } });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ visuals.forEach(function(v){ v.resize(); }); });
+  if(pauseBtn) pauseBtn.addEventListener('click', function(){ paused = !paused; sync(); });
+  hooks.push(function(){ sync(); });
+
+  var initial = 'ru';
+  try{ var q = new URLSearchParams(window.location.search).get('lang'); if(q && I18N[q.toLowerCase()]) initial = q.toLowerCase(); }catch(e){}
+  setLang(initial, true);
+  sync();
+})();
+</script>
+</body>
+</html>
