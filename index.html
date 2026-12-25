@@ -270,6 +270,15 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
 .p-lead{font:400 21px/1.4 var(--sans);color:#fff;max-width:36em}
 .p-body{margin-top:14px;font-size:16.5px;line-height:1.6;max-width:66ch}
 .p-link{margin-top:22px}
+.repos{border:1px solid var(--line-2);border-top:0}
+.repos .lab{padding:14px 18px 12px;border-bottom:1px solid var(--line-3)}
+.repos ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-3)}
+.repos a{position:relative;display:block;height:100%;padding:13px 52px 15px 18px;background:var(--bg);text-decoration:none}
+.repos a:hover{background:#103486}
+.repos a:focus-visible{outline-offset:-3px}
+.repos b{display:block;font:400 20px/1.25 var(--sans);color:#fff}
+.repos span{display:block;margin-top:3px;font-size:15.5px;line-height:1.45;color:var(--muted)}
+.repos .arr{position:absolute;right:20px;top:17px;font:400 15px/1 var(--mono)}
 .proj-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;border:1px solid var(--line-2);border-top:0;padding:14px 18px}
 .proj-closing{font:600 13px/1.3 var(--cond);letter-spacing:.18em;text-transform:uppercase}
 
@@ -446,6 +455,8 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
   .p-lead{font-size:18px}
   .p-body{font-size:15.5px}
   .proj-foot{padding:14px 16px}
+  .repos ul{grid-template-columns:1fr}
+  .repos .lab,.repos a{padding-left:16px}
 
   .hack{grid-template-columns:1fr;gap:14px}
   .hcard{grid-template-columns:78px minmax(0,1fr)}
@@ -672,11 +683,21 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
             <p class="p-lead" data-i18n="p3_lead">Telegram-планер, который читает план и сам ведёт день.</p>
             <p class="p-body" data-i18n="p3_body">Читает план из чатов и пишет утренние брифы, напоминания, расписание пар, дедлайны, сводки по рынкам, итоги дня и недели. Архитектура на плагинах: ядро не импортирует фичи, границы слоёв стережёт тест. 6 000+ тестов, покрытие строк 93 %, выкат только после зелёного CI (ruff, pytest, pyright), откат одним скриптом. Гостевой режим: у каждого пользователя своя база и свой контекст, настройки в Telegram Mini App.</p>
             <ul class="tags"><li class="chip">Python</li><li class="chip">aiogram 3</li><li class="chip">SQLite</li><li class="chip">GigaChat</li><li class="chip">Docker</li></ul>
+            <a class="btn p-link" href="https://github.com/paulhowever/dayilik-agent"><span data-i18n="p3_link">Открытая версия</span><span class="arr" aria-hidden="true">→</span></a>
             
           </article>
           </div>
         </div>
       </div>
+      <nav class="repos" aria-labelledby="repos-label">
+        <h3 class="lab" id="repos-label" data-i18n="repos_label">Код других проектов</h3>
+        <ul>
+          <li><a href="https://github.com/paulhowever/minute-ten-inference"><b>Minute Ten</b><span data-i18n="r1_what">прогнозы для Dota 2 через очередь RabbitMQ</span><i class="arr" aria-hidden="true">→</i></a></li>
+          <li><a href="https://github.com/paulhowever/graphrag_multihop"><b>GraphRAG</b><span data-i18n="r2_what">поиск по графу против BM25 и реранкера</span><i class="arr" aria-hidden="true">→</i></a></li>
+          <li><a href="https://github.com/paulhowever/falsedone"><b>FalseDone</b><span data-i18n="r3_what">поймает ли обычный код ложное «готово» агента?</span><i class="arr" aria-hidden="true">→</i></a></li>
+          <li><a href="https://github.com/paulhowever/orchestor"><b>Orchestor</b><span data-i18n="r4_what">плагин Claude Code: параллельные сессии и проверка отчётов</span><i class="arr" aria-hidden="true">→</i></a></li>
+        </ul>
+      </nav>
       <div class="proj-foot">
         <p class="proj-closing" data-i18n="proj_closing">ОСТАЛЬНОЕ В РЕПОЗИТОРИЯХ.</p>
         <a class="btn" href="https://github.com/paulhowever"><span data-i18n="c_gh">github.com/paulhowever</span><span class="arr" aria-hidden="true">→</span></a>
@@ -907,6 +928,12 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
   "p3_title": "dayilik",
   "p3_lead": "Telegram-планер, который читает план и сам ведёт день.",
   "p3_body": "Читает план из чатов и пишет утренние брифы, напоминания, расписание пар, дедлайны, сводки по рынкам, итоги дня и недели. Архитектура на плагинах: ядро не импортирует фичи, границы слоёв стережёт тест. 6 000+ тестов, покрытие строк 93 %, выкат только после зелёного CI (ruff, pytest, pyright), откат одним скриптом. Гостевой режим: у каждого пользователя своя база и свой контекст, настройки в Telegram Mini App.",
+  "p3_link": "Открытая версия",
+  "repos_label": "Код других проектов",
+  "r1_what": "прогнозы для Dota 2 через очередь RabbitMQ",
+  "r2_what": "поиск по графу против BM25 и реранкера",
+  "r3_what": "поймает ли обычный код ложное «готово» агента?",
+  "r4_what": "плагин Claude Code: параллельные сессии и проверка отчётов",
   "proj_closing": "ОСТАЛЬНОЕ В РЕПОЗИТОРИЯХ.",
   "h1_badge": "ПОБЕДА",
   "h1_title": "СберЗвук",
@@ -1027,6 +1054,12 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
   "p3_title": "dayilik",
   "p3_lead": "A Telegram planner that reads the plan and runs the day.",
   "p3_body": "Reads the plan from chats and writes morning briefs, reminders, class schedules, deadlines, market summaries, daily and weekly wrap-ups. Plugin architecture: the core never imports features, and a test guards the layer boundaries. 6,000+ tests, 93% line coverage, deploys only after green CI (ruff, pytest, pyright), one-script rollback. Guest mode: every user gets their own database and context, with settings in a Telegram Mini App.",
+  "p3_link": "Open version",
+  "repos_label": "Code of other projects",
+  "r1_what": "Dota 2 predictions served through a RabbitMQ queue",
+  "r2_what": "graph search against BM25 and reranking",
+  "r3_what": "can plain code catch an agent's false “done”?",
+  "r4_what": "Claude Code plugin: parallel sessions, checked reports",
   "proj_closing": "THE REST LIVES IN THE REPOS.",
   "h1_badge": "WIN",
   "h1_title": "SberZvuk",
