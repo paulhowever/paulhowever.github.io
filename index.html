@@ -250,7 +250,7 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
 
 /* ---------- projects ---------- */
 .proj{border:1px solid var(--line-2)}
-.ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line-2)}
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line-2)}
 .ptab{display:flex;align-items:baseline;gap:14px;min-height:68px;padding:0 22px;background:transparent;border:0;cursor:pointer;text-align:left;color:var(--text)}
 .ptab+.ptab{border-left:1px solid var(--line-3)}
 .ptab i{font:400 12px/1 var(--mono);font-style:normal;color:var(--muted)}
@@ -273,6 +273,7 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
 .repos{border:1px solid var(--line-2);border-top:0}
 .repos .lab{padding:14px 18px 12px;border-bottom:1px solid var(--line-3)}
 .repos ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-3)}
+.repos li:last-child:nth-child(odd){grid-column:1 / -1}
 .repos a{position:relative;display:block;height:100%;padding:13px 52px 15px 18px;background:var(--bg);text-decoration:none}
 .repos a:hover{background:#103486}
 .repos a:focus-visible{outline-offset:-3px}
@@ -354,6 +355,9 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
   .bar-in{gap:20px}
 }
 @media (max-width:1180px){
+  .ptabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ptab:nth-child(3){border-left:0}
+  .ptab:nth-child(n+3){border-top:1px solid var(--line-3)}
   .bar{position:static}
   .bar-in{display:grid;height:auto;padding:0;gap:0;grid-template-columns:1fr auto;grid-template-areas:"brand lang" "nav nav"}
   .brand{grid-area:brand;padding:6px 16px;min-height:52px}
@@ -649,7 +653,7 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
 
       <div class="proj">
         <div class="ptabs" role="group" data-i18n-attr="aria-label:proj_aria" aria-label="Выбор проекта">
-          <button type="button" class="ptab" id="ptab-1" aria-pressed="true" aria-controls="ppanel-1"><i aria-hidden="true">01</i><b data-i18n="p1_title">Dozor</b></button><button type="button" class="ptab" id="ptab-2" aria-pressed="false" aria-controls="ppanel-2"><i aria-hidden="true">02</i><b data-i18n="p2_title">SmetaLLM</b></button><button type="button" class="ptab" id="ptab-3" aria-pressed="false" aria-controls="ppanel-3"><i aria-hidden="true">03</i><b data-i18n="p3_title">dayilik</b></button>
+          <button type="button" class="ptab" id="ptab-4" aria-pressed="true" aria-controls="ppanel-4"><i aria-hidden="true">01</i><b data-i18n="p4_title">Encoder vs LoRA</b></button><button type="button" class="ptab" id="ptab-1" aria-pressed="false" aria-controls="ppanel-1"><i aria-hidden="true">02</i><b data-i18n="p1_title">Dozor</b></button><button type="button" class="ptab" id="ptab-2" aria-pressed="false" aria-controls="ppanel-2"><i aria-hidden="true">03</i><b data-i18n="p2_title">SmetaLLM</b></button><button type="button" class="ptab" id="ptab-3" aria-pressed="false" aria-controls="ppanel-3"><i aria-hidden="true">04</i><b data-i18n="p3_title">dayilik</b></button>
         </div>
         <div class="pbody">
           <figure class="pfig" aria-hidden="true">
@@ -661,8 +665,16 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
             <div class="pfig-area"><canvas id="part-canvas"></canvas></div>
           </figure>
           <div class="ppanels" aria-live="polite">
-          <article class="ppanel" id="ppanel-1" aria-labelledby="ptitle-1">
+          <article class="ppanel" id="ppanel-4" aria-labelledby="ptitle-4">
             <span class="lab"><span data-i18n="fig_word">Деталь</span> 1</span>
+            <h3 id="ptitle-4" data-i18n="p4_title">Encoder vs LoRA</h3>
+            <p class="p-lead" data-i18n="p4_lead">Что лучше понимает короткие русские команды: дообученный кодировщик или малая LLM с LoRA.</p>
+            <p class="p-body" data-i18n="p4_body">Помощник получает текст «разбуди меня в пять утра» и должен вернуть намерение и время. Я дообучил три кодировщика и Qwen3-0.6B с LoRA на русской части открытого набора MASSIVE и сравнил точность, задержку и память. После обучения на всех 11 514 командах разницы в точности не видно: ruBert-base и LoRA целиком верно разбирают по 67.1% тестовых команд. Но кодировщик отвечает за 2.3 мс на CPU, а LLM за 49 мс на GPU того же ноутбука. LoRA заметно впереди, когда размеченных команд мало: после обучения на 115 командах у неё 30.0%, у лучшего кодировщика 25.4%. Личный проект.</p>
+            <ul class="tags"><li class="chip">PyTorch</li><li class="chip">Transformers</li><li class="chip">LoRA / PEFT</li><li class="chip">ONNX</li><li class="chip">MLX</li></ul>
+            <a class="btn p-link" href="https://github.com/paulhowever/ru-nlu-encoder-vs-lora"><span data-i18n="p4_link">Код на GitHub</span><span class="arr" aria-hidden="true">→</span></a>
+          </article>
+          <article class="ppanel" id="ppanel-1" aria-labelledby="ptitle-1" hidden>
+            <span class="lab"><span data-i18n="fig_word">Деталь</span> 2</span>
             <h3 id="ptitle-1" data-i18n="p1_title">Dozor</h3>
             <p class="p-lead" data-i18n="p1_lead">Движок мониторинга новостей: шесть источников на входе, алерты и дайджесты на выходе.</p>
             <p class="p-body" data-i18n="p1_body">Собирает новости из шести изданий, отсекает нерелевантное морфологией и контекстными правилами, схлопывает дубли по IDF, шлёт мгновенные алерты и дайджесты в Telegram. ML-моделей нет, и это осознанно: каждая правка фильтров идёт с цифрой до и после. F1 0.906 и 0.955 на двух последовательных слепых замерах, корпус из 9 938 записей, 800+ автотестов и CI. С января 2026 работает в бою на новостях о «Зените»; движок открыт под MIT, предмет слежки задаётся профилем.</p>
@@ -670,7 +682,7 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
             <a class="btn p-link" href="https://github.com/paulhowever/Dozor"><span data-i18n="p1_link">Код на GitHub</span><span class="arr" aria-hidden="true">→</span></a>
           </article>
           <article class="ppanel" id="ppanel-2" aria-labelledby="ptitle-2" hidden>
-            <span class="lab"><span data-i18n="fig_word">Деталь</span> 2</span>
+            <span class="lab"><span data-i18n="fig_word">Деталь</span> 3</span>
             <h3 id="ptitle-2" data-i18n="p2_title">SmetaLLM</h3>
             <p class="p-lead" data-i18n="p2_lead">RAG и LLM-агент, который читает сметы Главгосэкспертизы.</p>
             <p class="p-body" data-i18n="p2_body">Принимает XML-сметы, по одной или zip-архивом, валидирует по XSD, разбирает разделы, позиции и ресурсы, сверяет итоги. Гибридный поиск: pgvector и полнотекстовый поиск PostgreSQL, результаты объединяются взвешенно. Агент на tool calling считает детерминированно и ссылается на источники; поведение проверяют 13 QA-кейсов. Командный проект; на мне загрузка и обработка документов, пакетная загрузка и запросы по нескольким сметам.</p>
@@ -678,7 +690,7 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
             
           </article>
           <article class="ppanel" id="ppanel-3" aria-labelledby="ptitle-3" hidden>
-            <span class="lab"><span data-i18n="fig_word">Деталь</span> 3</span>
+            <span class="lab"><span data-i18n="fig_word">Деталь</span> 4</span>
             <h3 id="ptitle-3" data-i18n="p3_title">dayilik</h3>
             <p class="p-lead" data-i18n="p3_lead">Telegram-планер, который читает план и сам ведёт день.</p>
             <p class="p-body" data-i18n="p3_body">Читает план из чатов и пишет утренние брифы, напоминания, расписание пар, дедлайны, сводки по рынкам, итоги дня и недели. Архитектура на плагинах: ядро не импортирует фичи, границы слоёв стережёт тест. 6 000+ тестов, покрытие строк 93 %, выкат только после зелёного CI (ruff, pytest, pyright), откат одним скриптом. Гостевой режим: у каждого пользователя своя база и свой контекст, настройки в Telegram Mini App.</p>
@@ -692,9 +704,12 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
       <nav class="repos" aria-labelledby="repos-label">
         <h3 class="lab" id="repos-label" data-i18n="repos_label">Код других проектов</h3>
         <ul>
-          <li><a href="https://github.com/paulhowever/minute-ten-inference"><b>Minute Ten</b><span data-i18n="r1_what">прогнозы для Dota 2 через очередь RabbitMQ</span><i class="arr" aria-hidden="true">→</i></a></li>
           <li><a href="https://github.com/paulhowever/graphrag_multihop"><b>GraphRAG</b><span data-i18n="r2_what">поиск по графу против BM25 и реранкера</span><i class="arr" aria-hidden="true">→</i></a></li>
           <li><a href="https://github.com/paulhowever/falsedone"><b>FalseDone</b><span data-i18n="r3_what">поймает ли обычный код ложное «готово» агента?</span><i class="arr" aria-hidden="true">→</i></a></li>
+          <li><a href="https://github.com/paulhowever/two-tower-retailrocket"><b>Two-Tower</b><span data-i18n="r5_what">подбор товара по сессии: обученная модель против ALS</span><i class="arr" aria-hidden="true">→</i></a></li>
+          <li><a href="https://github.com/paulhowever/vllm-serving-lab"><b>vLLM Serving Lab</b><span data-i18n="r6_what">какую нагрузку держит сервер vLLM и что даёт кэш</span><i class="arr" aria-hidden="true">→</i></a></li>
+          <li><a href="https://github.com/paulhowever/renewal-agent-n8n"><b>Renewal Agent</b><span data-i18n="r7_what">бот продлений в n8n: явный сценарий против узла AI Agent</span><i class="arr" aria-hidden="true">→</i></a></li>
+          <li><a href="https://github.com/paulhowever/minute-ten-inference"><b>Minute Ten</b><span data-i18n="r1_what">прогнозы для Dota 2 через очередь RabbitMQ</span><i class="arr" aria-hidden="true">→</i></a></li>
           <li><a href="https://github.com/paulhowever/orchestor"><b>Orchestor</b><span data-i18n="r4_what">плагин Claude Code: параллельные сессии и проверка отчётов</span><i class="arr" aria-hidden="true">→</i></a></li>
         </ul>
       </nav>
@@ -929,11 +944,18 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
   "p3_lead": "Telegram-планер, который читает план и сам ведёт день.",
   "p3_body": "Читает план из чатов и пишет утренние брифы, напоминания, расписание пар, дедлайны, сводки по рынкам, итоги дня и недели. Архитектура на плагинах: ядро не импортирует фичи, границы слоёв стережёт тест. 6 000+ тестов, покрытие строк 93 %, выкат только после зелёного CI (ruff, pytest, pyright), откат одним скриптом. Гостевой режим: у каждого пользователя своя база и свой контекст, настройки в Telegram Mini App.",
   "p3_link": "Открытая версия",
+  "p4_title": "Encoder vs LoRA",
+  "p4_lead": "Что лучше понимает короткие русские команды: дообученный кодировщик или малая LLM с LoRA.",
+  "p4_body": "Помощник получает текст «разбуди меня в пять утра» и должен вернуть намерение и время. Я дообучил три кодировщика и Qwen3-0.6B с LoRA на русской части открытого набора MASSIVE и сравнил точность, задержку и память. После обучения на всех 11 514 командах разницы в точности не видно: ruBert-base и LoRA целиком верно разбирают по 67.1% тестовых команд. Но кодировщик отвечает за 2.3 мс на CPU, а LLM за 49 мс на GPU того же ноутбука. LoRA заметно впереди, когда размеченных команд мало: после обучения на 115 командах у неё 30.0%, у лучшего кодировщика 25.4%. Личный проект.",
+  "p4_link": "Код на GitHub",
   "repos_label": "Код других проектов",
   "r1_what": "прогнозы для Dota 2 через очередь RabbitMQ",
   "r2_what": "поиск по графу против BM25 и реранкера",
   "r3_what": "поймает ли обычный код ложное «готово» агента?",
   "r4_what": "плагин Claude Code: параллельные сессии и проверка отчётов",
+  "r5_what": "подбор товара по сессии: обученная модель против ALS",
+  "r6_what": "какую нагрузку держит сервер vLLM и что даёт кэш",
+  "r7_what": "бот продлений в n8n: явный сценарий против узла AI Agent",
   "proj_closing": "ОСТАЛЬНОЕ В РЕПОЗИТОРИЯХ.",
   "h1_badge": "ПОБЕДА",
   "h1_title": "СберЗвук",
@@ -1055,11 +1077,18 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
   "p3_lead": "A Telegram planner that reads the plan and runs the day.",
   "p3_body": "Reads the plan from chats and writes morning briefs, reminders, class schedules, deadlines, market summaries, daily and weekly wrap-ups. Plugin architecture: the core never imports features, and a test guards the layer boundaries. 6,000+ tests, 93% line coverage, deploys only after green CI (ruff, pytest, pyright), one-script rollback. Guest mode: every user gets their own database and context, with settings in a Telegram Mini App.",
   "p3_link": "Open version",
+  "p4_title": "Encoder vs LoRA",
+  "p4_lead": "Which understands short Russian commands better: a fine-tuned encoder or a small LLM with LoRA.",
+  "p4_body": "An assistant gets the text “wake me up at five in the morning” in Russian and has to return the intent and the time. I fine-tuned three encoders and Qwen3-0.6B with LoRA on the Russian part of the open MASSIVE dataset and compared accuracy, latency and memory. After training on all 11,514 commands there is no visible difference in accuracy: ruBert-base and LoRA each get 67.1% of the test commands fully right. But the encoder answers in 2.3 ms on a CPU, and the LLM in 49 ms on the GPU of the same laptop. LoRA is clearly ahead when labelled commands are few: after training on 115 commands it gets 30.0%, the best encoder 25.4%. A personal project.",
+  "p4_link": "Source on GitHub",
   "repos_label": "Code of other projects",
   "r1_what": "Dota 2 predictions served through a RabbitMQ queue",
   "r2_what": "graph search against BM25 and reranking",
   "r3_what": "can plain code catch an agent's false “done”?",
   "r4_what": "Claude Code plugin: parallel sessions, checked reports",
+  "r5_what": "picking an item for a shop session: a trained model against ALS",
+  "r6_what": "how much load a vLLM server holds and what its cache gives",
+  "r7_what": "a renewal bot in n8n: explicit workflow against the AI Agent node",
   "proj_closing": "THE REST LIVES IN THE REPOS.",
   "h1_badge": "WIN",
   "h1_title": "SberZvuk",
@@ -1304,7 +1333,7 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
     for(i = 0; i < n; i++){ a = rot + i * TAU / n; V.push([Math.cos(a) * rad, h / 2, Math.sin(a) * rad]); }
     return { n: n, V: V, rot: rot };
   }
-  var SHAPES = [prism(4, 1, 1.414, Math.PI / 4), prism(6, 1.02, 0.74, 0), prism(28, 0.86, 1.5, 0)];
+  var SHAPES = [prism(4, 1, 1.414, Math.PI / 4), prism(6, 1.02, 0.74, 0), prism(28, 0.86, 1.5, 0), prism(5, 1, 1.1, 0)];
 
   var partVis = makeVis(document.getElementById('part-canvas'), {
     layout: function(v){ if(v.yaw == null){ v.yaw = 0.5; v.pitch = -0.52; v.spin = 0; v.shape = 0; v.grow = 1; } },
