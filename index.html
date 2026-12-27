@@ -677,7 +677,7 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
             <span class="lab"><span data-i18n="fig_word">Деталь</span> 2</span>
             <h3 id="ptitle-1" data-i18n="p1_title">Dozor</h3>
             <p class="p-lead" data-i18n="p1_lead">Движок мониторинга новостей: шесть источников на входе, алерты и дайджесты на выходе.</p>
-            <p class="p-body" data-i18n="p1_body">Собирает новости из шести изданий, отсекает нерелевантное морфологией и контекстными правилами, схлопывает дубли по IDF, шлёт мгновенные алерты и дайджесты в Telegram. ML-моделей нет, и это осознанно: каждая правка фильтров идёт с цифрой до и после. F1 0.906 и 0.955 на двух последовательных слепых замерах, корпус из 9 938 записей, 800+ автотестов и CI. С января 2026 работает в бою на новостях о «Зените»; движок открыт под MIT, предмет слежки задаётся профилем.</p>
+            <p class="p-body" data-i18n="p1_body">Собирает новости из шести изданий, отсекает нерелевантное морфологией и контекстными правилами, схлопывает дубли по IDF, шлёт мгновенные алерты и дайджесты в Telegram. ML-моделей нет, и это осознанно: каждая правка фильтров идёт с цифрой до и после. F1 отбора по теме 0.906 и 0.955 на двух слепых замерах, срочных новостей только 0.415; после правок вслепую не мерили. Корпус из 9 938 записей, 800+ автотестов и CI. С января 2026 работает в бою на новостях о «Зените»; движок открыт под MIT, предмет слежки задаётся профилем.</p>
             <ul class="tags"><li class="chip">Python</li><li class="chip">asyncio</li><li class="chip">pymorphy3</li><li class="chip">SQLite</li><li class="chip">pytest / CI</li></ul>
             <a class="btn p-link" href="https://github.com/paulhowever/Dozor"><span data-i18n="p1_link">Код на GitHub</span><span class="arr" aria-hidden="true">→</span></a>
           </article>
@@ -935,7 +935,7 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
   "e2_d3": "Офлайн-пайплайн оценки: Recall@K и coverage, отдельный разбор холодного старта и popularity bias.",
   "p1_title": "Dozor",
   "p1_lead": "Движок мониторинга новостей: шесть источников на входе, алерты и дайджесты на выходе.",
-  "p1_body": "Собирает новости из шести изданий, отсекает нерелевантное морфологией и контекстными правилами, схлопывает дубли по IDF, шлёт мгновенные алерты и дайджесты в Telegram. ML-моделей нет, и это осознанно: каждая правка фильтров идёт с цифрой до и после. F1 0.906 и 0.955 на двух последовательных слепых замерах, корпус из 9 938 записей, 800+ автотестов и CI. С января 2026 работает в бою на новостях о «Зените»; движок открыт под MIT, предмет слежки задаётся профилем.",
+  "p1_body": "Собирает новости из шести изданий, отсекает нерелевантное морфологией и контекстными правилами, схлопывает дубли по IDF, шлёт мгновенные алерты и дайджесты в Telegram. ML-моделей нет, и это осознанно: каждая правка фильтров идёт с цифрой до и после. F1 отбора по теме 0.906 и 0.955 на двух слепых замерах, срочных новостей только 0.415; после правок вслепую не мерили. Корпус из 9 938 записей, 800+ автотестов и CI. С января 2026 работает в бою на новостях о «Зените»; движок открыт под MIT, предмет слежки задаётся профилем.",
   "p1_link": "Код на GitHub",
   "p2_title": "SmetaLLM",
   "p2_lead": "RAG и LLM-агент, который читает сметы Главгосэкспертизы.",
@@ -1068,7 +1068,7 @@ html[lang="en"] .name{font-size:clamp(54px,7.1vw,108px)}
   "e2_d3": "An offline evaluation pipeline: Recall@K and coverage, with a separate look at cold start and popularity bias.",
   "p1_title": "Dozor",
   "p1_lead": "A news-monitoring engine: six sources in, alerts and digests out.",
-  "p1_body": "Collects news from six outlets, filters out the irrelevant with morphology and context rules, collapses duplicates with IDF, and sends instant alerts and digests to Telegram. No ML models, on purpose: every filter change ships with a before-and-after number. F1 0.906 and 0.955 on two consecutive blind evaluations, a corpus of 9,938 items, 800+ automated tests and CI. In production since January 2026 on FC Zenit news; the engine is open under MIT, and the subject it watches is set by a profile.",
+  "p1_body": "Collects news from six outlets, filters out the irrelevant with morphology and context rules, collapses duplicates with IDF, and sends instant alerts and digests to Telegram. No ML models, on purpose: every filter change ships with a before-and-after number. Topic filtering scored F1 0.906 and 0.955 on two blind evaluations, urgent news only 0.415; not re-tested blind since the rules changed. A corpus of 9,938 items, 800+ automated tests and CI. In production since January 2026 on FC Zenit news; the engine is open under MIT, and the subject it watches is set by a profile.",
   "p1_link": "Source on GitHub",
   "p2_title": "SmetaLLM",
   "p2_lead": "RAG and an LLM agent that reads state construction cost estimates.",
